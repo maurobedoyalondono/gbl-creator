@@ -350,11 +350,15 @@ export const useModelStore = create<ModelStore>()(
 
             const modelSettings = { ...project.settings, ...settings }
             
+            // Get current image IDs from the project
+            const imageIds = project.images?.map(img => img.id) || []
+            
             const result = await apiClient.generateModel({
               project_id: projectId,
               quality: modelSettings.quality,
               background_color: modelSettings.backgroundColor,
               scale_factor: modelSettings.scaleFactor,
+              image_ids: imageIds,  // Send current image IDs
             })
 
             // Add model to project

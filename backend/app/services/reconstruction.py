@@ -268,11 +268,12 @@ class ReconstructionService:
                         # Convert pixel to 3D point
                         z = dist[y, x] * 0.3  # Scale depth
                         px = (x - width/2) / width
-                        # Fix orientation: top of image should be top of model
-                        # Image top (y=0) should map to positive Y (up in 3D)
-                        # Image bottom (y=height) should map to negative Y (down in 3D)
-                        py = (y - height/2) / height  # Simple mapping without negation
-                        points.append([px, -py, z])  # Negate py to flip correctly
+                        # Convert Y coordinate
+                        # Image space: y=0 is top (camera), y=height is bottom
+                        # 3D space: positive Y should be up (top), negative Y should be down (bottom)
+                        # To fix upside-down: map y=0 (camera/top) to positive Y, y=height to negative Y
+                        py = 0.5 - (y / height)  # y=0 -> +0.5 (top/up), y=height -> -0.5 (bottom/down)
+                        points.append([px, py, z])
             
             if len(points) > 10:
                 points = np.array(points)
@@ -924,7 +925,8 @@ class ReconstructionService:
         project_id: str,
         quality: str = "medium",
         background_color: str = "#ffffff",
-        scale_factor: float = 1.0
+        scale_factor: float = 1.0,
+        image_ids: Optional[List[str]] = None
     ) -> str:
         """
         Start 3D model generation from project images
@@ -934,6 +936,7 @@ class ReconstructionService:
             quality: Model quality setting
             background_color: Background color
             scale_factor: Model scale factor
+            image_ids: Optional list of specific image IDs to use
             
         Returns:
             str: Generated model ID
@@ -946,7 +949,26 @@ class ReconstructionService:
         
         # Validate project has images
         project_path = Path(settings.UPLOAD_PATH) / project_id
-        image_files = list(project_path.glob("*.png")) + list(project_path.glob("*.jpg")) + list(project_path.glob("*.jpeg"))
+        
+        if image_ids:
+            # Use only specified images
+            image_files = []
+            for img_id in image_ids:
+                # Look for image with this ID
+                img_path = project_path / f"{img_id}.jpg"
+                if not img_path.exists():
+                    img_path = project_path / f"{img_id}.png"
+                if not img_path.exists():
+                    img_path = project_path / f"{img_id}.jpeg"
+                if img_path.exists():
+                    image_files.append(img_path)
+            logger.info(f"Using specific images: {[f.name for f in image_files]}")
+        else:
+            # Use all images in project (backward compatibility)
+            image_files = list(project_path.glob("*.png")) + list(project_path.glob("*.jpg")) + list(project_path.glob("*.jpeg"))
+            # Sort by modification time and take only the most recent ones (up to 10)
+            image_files = sorted(image_files, key=lambda p: p.stat().st_mtime, reverse=True)[:10]
+            logger.info(f"Using most recent images: {[f.name for f in image_files]}")
         
         if len(image_files) < 1:
             raise ValueError("Invalid project or insufficient images")
@@ -1007,7 +1029,11 @@ class ReconstructionService:
             quality: Quality setting
         """
         try:
+            # Sort image files by modification time to use the most recent ones
+            image_files = sorted(image_files, key=lambda p: p.stat().st_mtime, reverse=True)
+            
             logger.info(f"Starting generation task for model {model_id} with {len(image_files)} images")
+            logger.info(f"Using images: {[f.name for f in image_files]}")
             
             # Update status to processing
             self.processing_status[model_id].update({
@@ -1021,7 +1047,7 @@ class ReconstructionService:
                 # Single image reconstruction
                 result = await self.process_single_image(model_id, image_files[0])
             else:
-                logger.info(f"Processing {len(image_files)} images")
+                logger.info(f"Processing {len(image_files)} images: {[f.name for f in image_files]}")
                 # Multi-image reconstruction
                 image_info = [{'path': str(p)} for p in image_files]
                 result = await self.process_batch_images(model_id, image_info)

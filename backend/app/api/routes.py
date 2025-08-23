@@ -53,7 +53,8 @@ async def generate_3d_model(
             project_id=request.project_id,
             quality=request.quality,
             background_color=request.background_color,
-            scale_factor=request.scale_factor
+            scale_factor=request.scale_factor,
+            image_ids=getattr(request, 'image_ids', None)
         )
         
         return ModelStatus(
