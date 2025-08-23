@@ -43,10 +43,10 @@ async def upload_single_image(
     try:
         # Validate file
         validation_result = await validate_image_file(file)
-        if not validation_result.is_valid:
+        if not validation_result['valid']:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Invalid file: {validation_result.error}"
+                detail=f"Invalid file: {validation_result.get('error', 'Unknown error')}"
             )
         
         # Generate unique ID and filename
@@ -163,10 +163,10 @@ async def upload_batch_images(
             try:
                 # Validate individual file
                 validation_result = await validate_image_file(file)
-                if not validation_result.is_valid:
+                if not validation_result['valid']:
                     failed_uploads.append({
                         "filename": file.filename,
-                        "error": validation_result.error
+                        "error": validation_result.get('error', 'Invalid file')
                     })
                     continue
                 

@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     
     # File Upload Limits
     MAX_IMAGE_SIZE: int = Field(default=10485760)  # 10MB
+    MAX_IMAGES_PER_BATCH: int = Field(default=20)
+    MAX_BATCH_SIZE: int = Field(default=52428800)  # 50MB
     MAX_IMAGES_PER_MODEL: int = Field(default=20)
     ALLOWED_IMAGE_TYPES: str = Field(default="jpg,jpeg,png,webp")
     MAX_MODEL_SIZE: int = Field(default=104857600)  # 100MB

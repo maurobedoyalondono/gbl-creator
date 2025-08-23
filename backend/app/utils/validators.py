@@ -151,8 +151,8 @@ async def validate_image_file(file: UploadFile) -> Dict[str, Any]:
         return result
     
     # Check size
-    if file.size and file.size > settings.max_upload_size:
-        result['error'] = f'File too large: {file.size} bytes (max: {settings.max_upload_size})'
+    if file.size and file.size > settings.MAX_IMAGE_SIZE:
+        result['error'] = f'File too large: {file.size} bytes (max: {settings.MAX_IMAGE_SIZE})'
         return result
     
     result['valid'] = True
@@ -173,10 +173,10 @@ def validate_batch_size(file_count: int, total_size: int) -> bool:
     """
     from app.config import settings
     
-    if file_count > settings.max_images_per_batch:
+    if file_count > settings.MAX_IMAGES_PER_BATCH:
         return False
     
-    if total_size > settings.max_batch_size:
+    if total_size > settings.MAX_BATCH_SIZE:
         return False
     
     return True
