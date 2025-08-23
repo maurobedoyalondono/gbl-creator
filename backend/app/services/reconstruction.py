@@ -90,8 +90,9 @@ class ReconstructionService:
             models_dir = Path(settings.MODELS_PATH)
             models_dir.mkdir(parents=True, exist_ok=True)
             
-            # Save mesh as GLB
-            glb_path = models_dir / f"{model_id}.glb"
+            # Save mesh as GLB with project ID in filename for tracking
+            project_id = self.processing_status.get(model_id, {}).get('project_id', 'unknown')
+            glb_path = models_dir / f"{project_id}_{model_id}.glb"
             textured_mesh.export(str(glb_path))
             
             # Update final status
@@ -167,8 +168,9 @@ class ReconstructionService:
             models_dir = Path(settings.MODELS_PATH)
             models_dir.mkdir(parents=True, exist_ok=True)
             
-            # Save mesh as GLB
-            glb_path = models_dir / f"{batch_id}.glb"
+            # Save mesh as GLB with project ID in filename
+            project_id = self.processing_status.get(batch_id, {}).get('project_id', 'unknown')
+            glb_path = models_dir / f"{project_id}_{batch_id}.glb"
             textured_mesh.export(str(glb_path))
             
             # Update final status
@@ -268,11 +270,8 @@ class ReconstructionService:
                         # Convert pixel to 3D point
                         z = dist[y, x] * 0.3  # Scale depth
                         px = (x - width/2) / width
-                        # Convert Y coordinate
-                        # Image space: y=0 is top (camera), y=height is bottom
-                        # 3D space: positive Y should be up (top), negative Y should be down (bottom)
-                        # To fix upside-down: map y=0 (camera/top) to positive Y, y=height to negative Y
-                        py = 0.5 - (y / height)  # y=0 -> +0.5 (top/up), y=height -> -0.5 (bottom/down)
+                        # Convert Y coordinate - just use simple mapping
+                        py = (y - height/2) / height
                         points.append([px, py, z])
             
             if len(points) > 10:
@@ -320,6 +319,14 @@ class ReconstructionService:
         mesh.remove_duplicate_faces()
         mesh.remove_unreferenced_vertices()
         mesh.fix_normals()
+        
+        # Apply 180-degree rotation around X-axis to fix upside-down orientation
+        rotation_matrix = trimesh.transformations.rotation_matrix(
+            3.14159,  # 180 degrees in radians (pi)
+            [1, 0, 0],  # Rotate around X-axis
+            mesh.centroid  # Rotate around mesh center
+        )
+        mesh.apply_transform(rotation_matrix)
         
         return mesh
     
@@ -1006,7 +1013,21 @@ class ReconstructionService:
         settings = get_settings()
         
         # Check if model file exists (completed)
-        model_path = Path(settings.MODELS_PATH) / f"{model_id}.glb"
+        # Try to find with new naming format first
+        models_path = Path(settings.MODELS_PATH)
+        model_files = list(models_path.glob(f"*_{model_id}.glb"))
+        
+        if model_files:
+            return {
+                'id': model_id,
+                'status': 'completed',
+                'progress': 1.0,
+                'message': 'Model ready',
+                'glb_url': f"/api/model/{model_id}/download"
+            }
+        
+        # Fallback to old naming
+        model_path = models_path / f"{model_id}.glb"
         if model_path.exists():
             return {
                 'id': model_id,

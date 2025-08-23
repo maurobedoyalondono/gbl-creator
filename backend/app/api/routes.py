@@ -72,6 +72,36 @@ async def generate_3d_model(
         )
 
 
+@router.get("/project/{project_id}/models")
+async def get_project_models(project_id: str):
+    """Get all models for a project"""
+    try:
+        models_path = Path(settings.MODELS_PATH)
+        project_models = []
+        
+        # Look for model files that belong to this project
+        # Files are named as {project_id}_{model_id}.glb
+        for glb_file in models_path.glob(f"{project_id}_*.glb"):
+            # Extract model_id from filename
+            filename = glb_file.stem  # e.g., "project_123_model_456"
+            model_id = filename.replace(f"{project_id}_", "", 1)
+            
+            project_models.append({
+                'id': model_id,
+                'project_id': project_id,
+                'status': 'completed',
+                'glb_url': f"/api/model/{model_id}/download",
+                'created_at': datetime.fromtimestamp(glb_file.stat().st_mtime).isoformat()
+            })
+        
+        return project_models
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to get project models: {str(e)}"
+        )
+
+
 @router.get("/model/{model_id}", response_model=ModelStatus)
 async def get_model_status(model_id: str):
     """Get the status of a 3D model generation"""
@@ -104,7 +134,16 @@ async def download_glb_model(model_id: str):
     """Download the generated GLB file"""
     
     try:
-        model_path = Path(settings.MODELS_PATH) / f"{model_id}.glb"
+        # Try to find the model file (could be {project_id}_{model_id}.glb or just {model_id}.glb)
+        models_path = Path(settings.MODELS_PATH)
+        
+        # First try to find with wildcard
+        model_files = list(models_path.glob(f"*_{model_id}.glb"))
+        if model_files:
+            model_path = model_files[0]
+        else:
+            # Fallback to old naming
+            model_path = models_path / f"{model_id}.glb"
         
         if not model_path.exists():
             raise HTTPException(

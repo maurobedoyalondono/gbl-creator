@@ -175,7 +175,7 @@ export const useModelStore = create<ModelStore>()(
           return id
         },
 
-        selectProject: (projectId: string) => {
+        selectProject: async (projectId: string) => {
           set((state) => {
             const project = state.projects.find(p => p.id === projectId)
             if (project) {
@@ -183,6 +183,27 @@ export const useModelStore = create<ModelStore>()(
               state.selectedModel = null // Reset selected model when switching projects
             }
           })
+          
+          // Load existing models for this project
+          try {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/project/${projectId}/models`)
+            if (response.ok) {
+              const models = await response.json()
+              if (models.length > 0) {
+                set((state) => {
+                  if (state.currentProject && state.currentProject.id === projectId) {
+                    state.currentProject.models = models
+                    // Auto-select the first model if available
+                    if (models.length > 0) {
+                      state.selectedModel = models[0].id
+                    }
+                  }
+                })
+              }
+            }
+          } catch (error) {
+            console.error('Failed to load project models:', error)
+          }
         },
 
         updateProject: (projectId: string, updates: Partial<Project>) => {
