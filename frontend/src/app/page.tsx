@@ -41,10 +41,20 @@ export default function Home() {
   } = useModelStore();
   
   // Derive state from currentProject
-  const uploadedFiles = currentProject?.images || [];
+  const uploadedImages = currentProject?.images || [];
   const currentModel = currentProject?.models?.find(m => m.id === selectedModel);
   const isProcessing = isLoading;
   const processingProgress = uploadProgress[0]?.progress || 0;
+  
+  // Convert ImageMetadata to ImageFile format for FileList component
+  const uploadedFiles = uploadedImages.map(img => ({
+    id: img.id,
+    file: new File([], img.filename), // Placeholder file object
+    preview: `/api/images/${img.id}/thumbnail`, // Thumbnail URL
+    status: 'uploaded' as const,
+    progress: 100,
+    error: undefined
+  }));
   
   // Initialize WebSocket connection
   useWebSocket();
@@ -121,7 +131,17 @@ export default function Home() {
                   <UploadZone />
                   {uploadedFiles.length > 0 && (
                     <>
-                      <FileList files={uploadedFiles} />
+                      <FileList 
+                        images={uploadedFiles} 
+                        onRemove={(id) => {
+                          // TODO: Implement remove file
+                          console.log('Remove file:', id);
+                        }}
+                        onClear={() => {
+                          // TODO: Implement clear all
+                          console.log('Clear all files');
+                        }}
+                      />
                       {isProcessing && <ProgressBar progress={processingProgress} />}
                     </>
                   )}
