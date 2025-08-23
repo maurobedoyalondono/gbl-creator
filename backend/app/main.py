@@ -109,6 +109,11 @@ storage_path = Path(settings.STORAGE_PATH)
 if storage_path.exists():
     app.mount("/storage", StaticFiles(directory=str(storage_path)), name="storage")
 
+# Mount uploads directory for serving uploaded images and thumbnails
+upload_path = Path(settings.UPLOAD_PATH)
+if upload_path.exists():
+    app.mount("/uploads", StaticFiles(directory=str(upload_path)), name="uploads")
+
 # Register Socket.IO events
 websocket.register_events(sio)
 

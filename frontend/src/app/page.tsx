@@ -13,7 +13,7 @@ import ColorPicker from '@/components/customization/ColorPicker';
 import ScaleSlider from '@/components/customization/ScaleSlider';
 import QualitySelect from '@/components/customization/QualitySelect';
 import { useModelStore } from '@/stores/modelStore';
-import { useWebSocket } from '@/hooks/useWebSocket';
+import { useWebSocket, useModelProcessing } from '@/hooks/useWebSocket';
 
 // Dynamic import for 3D viewer to avoid SSR issues
 const ModelViewer = dynamic(
@@ -47,17 +47,58 @@ export default function Home() {
   const processingProgress = uploadProgress[0]?.progress || 0;
   
   // Convert ImageMetadata to ImageFile format for FileList component
-  const uploadedFiles = uploadedImages.map(img => ({
-    id: img.id,
-    file: new File([], img.filename), // Placeholder file object
-    preview: '', // No thumbnail for now
-    status: 'uploaded' as const,
-    progress: 100,
-    error: undefined
-  }));
+  const uploadedFiles = uploadedImages.map(img => {
+    // Extract relative path from thumbnail_path if it exists
+    let thumbnailUrl = '';
+    if (img.thumbnail_path) {
+      // thumbnail_path is like "/path/to/uploads/project_id/thumbnails/thumb_xxx.jpg"
+      // We need to extract the relative path after uploads/
+      const pathParts = img.thumbnail_path.split('/uploads/');
+      if (pathParts.length > 1) {
+        // Remove /api from the URL since uploads are mounted at root
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:8000';
+        thumbnailUrl = `${baseUrl}/uploads/${pathParts[1]}`;
+      } else {
+        // Fallback: try to construct from project ID and file ID
+        const projectId = currentProject?.id;
+        if (projectId) {
+          thumbnailUrl = `${process.env.NEXT_PUBLIC_API_URL}/uploads/${projectId}/thumbnails/thumb_${img.id}.jpg`;
+        }
+      }
+    }
+    
+    return {
+      id: img.id,
+      file: new File([], img.filename), // Placeholder file object
+      preview: thumbnailUrl,
+      status: 'uploaded' as const,
+      progress: 100,
+      error: undefined
+    };
+  });
   
   // Initialize WebSocket connection
   useWebSocket();
+  
+  // Use model processing hook to listen for updates
+  const { processingStatus } = useModelProcessing();
+  
+  // Update model status when we receive WebSocket events
+  React.useEffect(() => {
+    if (processingStatus?.model_id && (processingStatus?.status === 'completed' || processingStatus?.model_url)) {
+      // Update the model status in the store
+      const store = useModelStore.getState();
+      store.updateModelStatus(processingStatus.model_id, {
+        status: 'completed',
+        progress: 1.0,
+        message: 'Model ready',
+        glb_url: processingStatus.model_url || processingStatus.glb_url
+      });
+      
+      // Auto-select the completed model
+      store.setSelectedModel(processingStatus.model_id);
+    }
+  }, [processingStatus]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">

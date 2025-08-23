@@ -1,17 +1,26 @@
 """WebSocket event handlers for real-time updates"""
 
 import socketio
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 import asyncio
 import os
 from pathlib import Path
+import logging
 
-from ..services.glb_generator import GLBGenerator
 from ..models.schemas import ModelSettings
+
+logger = logging.getLogger(__name__)
+
+# Global reference to Socket.IO server
+_sio_instance: Optional[socketio.AsyncServer] = None
 
 
 def register_events(sio: socketio.AsyncServer) -> None:
     """Register Socket.IO event handlers"""
+    
+    # Store global reference
+    global _sio_instance
+    _sio_instance = sio
     
     @sio.event
     async def connect(sid: str, environ: Dict[str, Any]) -> None:
@@ -132,6 +141,28 @@ async def emit_error(
         await sio.emit('error', data)
 
 
+async def emit_model_ready(model_id: str, glb_path: str) -> None:
+    """
+    Emit model ready notification to all connected clients
+    
+    Args:
+        model_id: Model identifier
+        glb_path: Path to generated GLB file
+    """
+    global _sio_instance
+    if _sio_instance:
+        try:
+            await _sio_instance.emit('model_ready', {
+                'model_id': model_id,
+                'status': 'completed',
+                'glb_url': f"/api/model/{model_id}/download",
+                'message': 'Model generation completed'
+            })
+            logger.info(f"Sent model_ready notification for {model_id}")
+        except Exception as e:
+            logger.error(f"Failed to send model_ready notification: {e}")
+
+
 async def process_model_async(
     sio: socketio.AsyncServer,
     sid: str,
@@ -169,7 +200,7 @@ async def process_model_async(
             await emit_model_ready(
                 sio=sio,
                 model_id=model_id,
-                model_url=f"/api/models/{model_id}/download",
+                model_url=f"/model/{model_id}/download",
                 stats=stats or {},
                 room=sid
             )

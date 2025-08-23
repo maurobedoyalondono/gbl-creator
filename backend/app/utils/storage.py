@@ -3,9 +3,11 @@
 import aiofiles
 import shutil
 from pathlib import Path
-from typing import Optional, List
+from typing import Optional, List, Tuple
 import asyncio
 from datetime import datetime, timedelta
+from PIL import Image
+import io
 
 
 class StorageManager:
@@ -161,3 +163,96 @@ class StorageManager:
                 total_size += file_path.stat().st_size
         
         return total_size
+    
+    async def create_thumbnail(self, image_path: Path, size: Tuple[int, int] = (200, 200)) -> Optional[Path]:
+        """
+        Create a thumbnail for an image
+        
+        Args:
+            image_path: Path to the original image
+            size: Thumbnail size (width, height)
+            
+        Returns:
+            Optional[Path]: Path to thumbnail file or None if failed
+        """
+        try:
+            # Open the image
+            with Image.open(image_path) as img:
+                # Convert RGBA to RGB if necessary
+                if img.mode == 'RGBA':
+                    # Create a white background
+                    background = Image.new('RGB', img.size, (255, 255, 255))
+                    background.paste(img, mask=img.split()[3])  # Use alpha channel as mask
+                    img = background
+                elif img.mode not in ['RGB', 'L']:
+                    img = img.convert('RGB')
+                
+                # Create thumbnail
+                img.thumbnail(size, Image.Resampling.LANCZOS)
+                
+                # Generate thumbnail filename
+                thumb_filename = f"thumb_{image_path.stem}.jpg"
+                thumb_dir = image_path.parent / "thumbnails"
+                thumb_dir.mkdir(exist_ok=True)
+                thumb_path = thumb_dir / thumb_filename
+                
+                # Save thumbnail
+                img.save(thumb_path, 'JPEG', quality=85, optimize=True)
+                
+                return thumb_path
+                
+        except Exception as e:
+            print(f"Error creating thumbnail: {e}")
+            return None
+    
+    async def delete_model(self, model_id: str) -> bool:
+        """
+        Delete a model and its associated files
+        
+        Args:
+            model_id: Model identifier
+            
+        Returns:
+            bool: True if deleted successfully
+        """
+        from ..config import get_settings
+        settings = get_settings()
+        
+        model_path = Path(settings.MODELS_PATH) / f"{model_id}.glb"
+        return await self.delete_file(model_path)
+    
+    async def get_project_status(self, project_id: str) -> Optional[dict]:
+        """
+        Get project status including files and models
+        
+        Args:
+            project_id: Project identifier
+            
+        Returns:
+            Optional[dict]: Project status information
+        """
+        from ..config import get_settings
+        settings = get_settings()
+        
+        project_dir = Path(settings.UPLOAD_PATH) / project_id
+        if not project_dir.exists():
+            return None
+        
+        # Count images
+        image_files = list(project_dir.glob("*.jpg")) + \
+                     list(project_dir.glob("*.jpeg")) + \
+                     list(project_dir.glob("*.png")) + \
+                     list(project_dir.glob("*.webp"))
+        
+        # Check for models
+        models_dir = Path(settings.MODELS_PATH)
+        model_files = list(models_dir.glob(f"{project_id}*.glb")) if models_dir.exists() else []
+        
+        return {
+            "project_id": project_id,
+            "image_count": len(image_files),
+            "model_count": len(model_files),
+            "total_size": self.get_directory_size(project_id),
+            "created": datetime.fromtimestamp(project_dir.stat().st_ctime).isoformat(),
+            "modified": datetime.fromtimestamp(project_dir.stat().st_mtime).isoformat()
+        }

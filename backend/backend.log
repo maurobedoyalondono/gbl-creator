@@ -1,0 +1,973 @@
+INFO:     Will watch for changes in these directories: ['/home/negrito/src/projects/gbl-creator/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [442488] using WatchFiles
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [442492]
+INFO:     Waiting for application startup.
+2025-08-22 22:03:07,736 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:03:07,736 - app.main - INFO - Initializing services...
+2025-08-22 22:03:07,737 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     127.0.0.1:38490 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     ('127.0.0.1', 38494) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38500) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38512) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 43162) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: 0jS4vhKDPYoIN44HAAAB
+Client connected: FPvp8eHv5npeA5yUAAAD
+Client connected: NC8y1fEUqvdB7cc0AAAF
+Client connected: V5Km6zqnrh4GrpkhAAAH
+INFO:     127.0.0.1:42340 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42340 - "GET /favicon.ico HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     127.0.0.1:42356 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 42364) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: 0jS4vhKDPYoIN44HAAAB
+Client disconnected: FPvp8eHv5npeA5yUAAAD
+Client disconnected: V5Km6zqnrh4GrpkhAAAH
+Client disconnected: NC8y1fEUqvdB7cc0AAAF
+Client connected: gJHtzfxEspg9of1fAAAJ
+INFO:     127.0.0.1:60724 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
+2025-08-22 22:03:47,580 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:03:47,580 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_part_data with data[139:40936]
+2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[40937:47045]
+2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[47046:114688]
+2025-08-22 22:03:47,583 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
+2025-08-22 22:03:47,585 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:03:47,585 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:60724 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42352 - "GET /api/uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+WARNING:  WatchFiles detected changes in 'app/api/routes.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:04:00,976 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [442492]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [444684]
+INFO:     Waiting for application startup.
+2025-08-22 22:04:02,254 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:04:02,255 - app.main - INFO - Initializing services...
+2025-08-22 22:04:02,255 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 46234) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 46240) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: AVqfduvxWO_SldzGAAAB
+Client connected: 1zVIRvxLzEkslcRZAAAD
+INFO:     127.0.0.1:54652 - "OPTIONS /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54652 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:04:11,769 - app.services.reconstruction - ERROR - Error processing batch a57064b4-df07-4921-a573-8f5f6b3c6282: 'Settings' object has no attribute 'mesh_quality'
+2025-08-22 22:04:11,771 - app.services.reconstruction - ERROR - Generation task failed for model a57064b4-df07-4921-a573-8f5f6b3c6282: Model generation failed
+WARNING:  WatchFiles detected changes in 'app/api/routes.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:04:18,434 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [444684]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [445378]
+INFO:     Waiting for application startup.
+2025-08-22 22:04:19,774 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:04:19,774 - app.main - INFO - Initializing services...
+2025-08-22 22:04:19,775 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 38618) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38630) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58586) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+Client connected: ULDVbCWSXjU0a_zzAAAB
+Client connected: 2jZEVgfkNxhrBagwAAAD
+Client disconnected: ULDVbCWSXjU0a_zzAAAB
+INFO:     127.0.0.1:58590 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 200 OK
+Client connected: xuJfuBlzhr8-CX6bAAAF
+INFO:     127.0.0.1:51400 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:04:47,584 - app.services.reconstruction - ERROR - Error processing batch 94b9d374-c560-4391-957e-8a5d466a2726: 'Settings' object has no attribute 'mesh_quality'
+2025-08-22 22:04:47,586 - app.services.reconstruction - ERROR - Generation task failed for model 94b9d374-c560-4391-957e-8a5d466a2726: Model generation failed
+INFO:     127.0.0.1:37714 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:05:04,240 - app.services.reconstruction - ERROR - Error processing batch f7cdd838-c355-4f4c-b38e-2afa773fa9d7: 'Settings' object has no attribute 'mesh_quality'
+2025-08-22 22:05:04,242 - app.services.reconstruction - ERROR - Generation task failed for model f7cdd838-c355-4f4c-b38e-2afa773fa9d7: Model generation failed
+WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:05:06,935 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [445378]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [447104]
+INFO:     Waiting for application startup.
+2025-08-22 22:05:08,517 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:05:08,517 - app.main - INFO - Initializing services...
+2025-08-22 22:05:08,518 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 37720) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 37734) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: ULxZHzefGZ7EfjYwAAAB
+Client connected: i5hDgGP4U7g-r_CQAAAD
+INFO:     127.0.0.1:42002 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 49784) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: ULxZHzefGZ7EfjYwAAAB
+Client disconnected: i5hDgGP4U7g-r_CQAAAD
+Client connected: 62KgtRGQ-lLbuQNLAAAF
+INFO:     127.0.0.1:49790 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 304 Not Modified
+2025-08-22 22:06:13,380 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:06:13,382 - multipart.multipart - DEBUG - Calling on_part_data with data[139:74239]
+2025-08-22 22:06:13,383 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:06:13,383 - multipart.multipart - DEBUG - Calling on_part_data with data[74240:120158]
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_field with data[120202:120221]
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_value with data[120223:120251]
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_data with data[120255:120282]
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:49800 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49814 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49800 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:06:15,735 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:06:15,737 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:06:15,739 - app.services.reconstruction - ERROR - Error processing batch 959dfd01-14d1-4d04-950f-9a27f361a316: 'Settings' object has no attribute 'texture_size'
+2025-08-22 22:06:15,741 - app.services.reconstruction - ERROR - Generation task failed for model 959dfd01-14d1-4d04-950f-9a27f361a316: Model generation failed
+WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:07:33,709 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [447104]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [452261]
+INFO:     Waiting for application startup.
+2025-08-22 22:07:34,991 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:07:34,991 - app.main - INFO - Initializing services...
+2025-08-22 22:07:34,992 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 38082) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38084) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:08:03,206 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [452261]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [453241]
+INFO:     Waiting for application startup.
+2025-08-22 22:08:04,476 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:08:04,476 - app.main - INFO - Initializing services...
+2025-08-22 22:08:04,476 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 51806) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51810) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:08:26,143 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [453241]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [453992]
+INFO:     Waiting for application startup.
+2025-08-22 22:08:27,588 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:08:27,589 - app.main - INFO - Initializing services...
+2025-08-22 22:08:27,589 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 38876) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38882) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:08:41,240 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [453992]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [454539]
+INFO:     Waiting for application startup.
+2025-08-22 22:08:42,708 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:08:42,708 - app.main - INFO - Initializing services...
+2025-08-22 22:08:42,709 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 52652) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52658) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:09:11,117 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [454539]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [455566]
+INFO:     Waiting for application startup.
+2025-08-22 22:09:12,724 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:09:12,724 - app.main - INFO - Initializing services...
+2025-08-22 22:09:12,725 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 43154) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 43166) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 51770) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: tN8mtjADsbUQjMybAAAB
+Client connected: AX8WtqICZgeEjRklAAAD
+Client disconnected: AX8WtqICZgeEjRklAAAD
+Client disconnected: tN8mtjADsbUQjMybAAAB
+INFO:     127.0.0.1:51784 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
+Client connected: Ju2c4NJ_kGToxWYKAAAF
+INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:11:30,960 - app.services.reconstruction - INFO - Starting generation task for model 3d91c3bb-3726-4771-9e69-8eb16f1ccec3 with 9 images
+2025-08-22 22:11:30,960 - app.services.reconstruction - INFO - Processing 9 images
+2025-08-22 22:11:31,342 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:11:31,344 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:11:31,359 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:11:31,475 - app.services.reconstruction - INFO - Model generation completed for 3d91c3bb-3726-4771-9e69-8eb16f1ccec3, saved to storage/models/3d91c3bb-3726-4771-9e69-8eb16f1ccec3.glb
+2025-08-22 22:11:31,476 - app.api.websocket - INFO - Sent model_ready notification for 3d91c3bb-3726-4771-9e69-8eb16f1ccec3
+INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:11:33,686 - app.services.reconstruction - INFO - Starting generation task for model 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b with 9 images
+2025-08-22 22:11:33,686 - app.services.reconstruction - INFO - Processing 9 images
+2025-08-22 22:11:34,031 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:11:34,032 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:11:34,050 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:11:34,186 - app.services.reconstruction - INFO - Model generation completed for 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b, saved to storage/models/1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b.glb
+2025-08-22 22:11:34,187 - app.api.websocket - INFO - Sent model_ready notification for 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b
+INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:11:34,819 - app.services.reconstruction - INFO - Starting generation task for model 9f33f331-a431-4232-85bc-990adf6a21ed with 9 images
+2025-08-22 22:11:34,819 - app.services.reconstruction - INFO - Processing 9 images
+2025-08-22 22:11:35,185 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:11:35,186 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:11:35,204 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:11:35,345 - app.services.reconstruction - INFO - Model generation completed for 9f33f331-a431-4232-85bc-990adf6a21ed, saved to storage/models/9f33f331-a431-4232-85bc-990adf6a21ed.glb
+2025-08-22 22:11:35,346 - app.api.websocket - INFO - Sent model_ready notification for 9f33f331-a431-4232-85bc-990adf6a21ed
+INFO:     ('127.0.0.1', 50506) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     ('127.0.0.1', 50520) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: Ju2c4NJ_kGToxWYKAAAF
+Client connected: HzVWYZxgkIBgTnQhAAAI
+Client connected: 1PZq3yY6lVRn_YodAAAJ
+INFO:     127.0.0.1:53654 - "OPTIONS /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:14:11,857 - app.services.reconstruction - INFO - Starting generation task for model 38b0b00d-be5f-4d77-960f-8302cce7fe3f with 9 images
+2025-08-22 22:14:11,857 - app.services.reconstruction - INFO - Processing 9 images
+2025-08-22 22:14:12,265 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:14:12,268 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:14:12,287 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:14:12,423 - app.services.reconstruction - INFO - Model generation completed for 38b0b00d-be5f-4d77-960f-8302cce7fe3f, saved to storage/models/38b0b00d-be5f-4d77-960f-8302cce7fe3f.glb
+2025-08-22 22:14:12,423 - app.api.websocket - INFO - Sent model_ready notification for 38b0b00d-be5f-4d77-960f-8302cce7fe3f
+INFO:     127.0.0.1:46114 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
+2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:14:27,438 - multipart.multipart - DEBUG - Calling on_part_data with data[139:114688]
+2025-08-22 22:14:27,439 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
+2025-08-22 22:14:27,439 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
+2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:14:27,441 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:46114 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46124 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46114 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:14:29,512 - app.services.reconstruction - INFO - Starting generation task for model 86726af7-a694-4d1c-bca5-20898eb1462b with 10 images
+2025-08-22 22:14:29,512 - app.services.reconstruction - INFO - Processing 10 images
+2025-08-22 22:14:29,915 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:14:29,916 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:14:29,936 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:14:30,067 - app.services.reconstruction - INFO - Model generation completed for 86726af7-a694-4d1c-bca5-20898eb1462b, saved to storage/models/86726af7-a694-4d1c-bca5-20898eb1462b.glb
+2025-08-22 22:14:30,068 - app.api.websocket - INFO - Sent model_ready notification for 86726af7-a694-4d1c-bca5-20898eb1462b
+INFO:     127.0.0.1:58238 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:14:42,490 - app.services.reconstruction - INFO - Starting generation task for model ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde with 10 images
+2025-08-22 22:14:42,490 - app.services.reconstruction - INFO - Processing 10 images
+2025-08-22 22:14:42,906 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:14:42,907 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:14:42,929 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:14:43,065 - app.services.reconstruction - INFO - Model generation completed for ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde, saved to storage/models/ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde.glb
+2025-08-22 22:14:43,067 - app.api.websocket - INFO - Sent model_ready notification for ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde
+INFO:     127.0.0.1:46662 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:46674 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 52366) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52368) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: HzVWYZxgkIBgTnQhAAAI
+Client disconnected: 1PZq3yY6lVRn_YodAAAJ
+Client connected: g6p87iYFby20bv2XAAAM
+Client connected: p0Ot5_t2mUQtj3L_AAAN
+INFO:     127.0.0.1:52372 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52372 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 33196) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 33206) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 55310) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 55318) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 42614) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 42626) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: g6p87iYFby20bv2XAAAM
+Client disconnected: p0Ot5_t2mUQtj3L_AAAN
+Client connected: axKveDx8fZj7w5tWAAAQ
+Client connected: rZHWrr3Hy9A2nQudAAAR
+Client disconnected: axKveDx8fZj7w5tWAAAQ
+Client disconnected: rZHWrr3Hy9A2nQudAAAR
+Client connected: 3ofU5byGWHiuzuDxAAAU
+Client connected: usmnEc6zflKFhtTwAAAV
+Client disconnected: 3ofU5byGWHiuzuDxAAAU
+Client disconnected: usmnEc6zflKFhtTwAAAV
+INFO:     127.0.0.1:42640 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+Client connected: UEOGBgb4sDVAMD6fAAAY
+Client connected: AN84EfTxHrAM41PkAAAZ
+Client disconnected: UEOGBgb4sDVAMD6fAAAY
+Client disconnected: AN84EfTxHrAM41PkAAAZ
+INFO:     127.0.0.1:48206 - "HEAD /api/model/38b0b00d-be5f-4d77-960f-8302cce7fe3f/download HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:57338 - "GET /api/model/38b0b00d-be5f-4d77-960f-8302cce7fe3f/download HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 45138) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 45150) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: EM1fCr_Ns8Of4cYiAAAc
+Client connected: 9mYtB_DqFP8eH4rKAAAd
+INFO:     127.0.0.1:45152 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:45168 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 33712) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 33716) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+Client disconnected: EM1fCr_Ns8Of4cYiAAAc
+Client disconnected: 9mYtB_DqFP8eH4rKAAAd
+Client connected: WOWjob3AFe1H0s3JAAAg
+Client connected: M1U1JBufnPIs8q1yAAAh
+Client disconnected: WOWjob3AFe1H0s3JAAAg
+Client disconnected: M1U1JBufnPIs8q1yAAAh
+INFO:     127.0.0.1:48190 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48190 - "GET /favicon.ico HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     ('127.0.0.1', 58446) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58450) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:48202 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+Client connected: fPCylQQFrfNeUixgAAAk
+Client connected: K_3fBSGeODfTv0NvAAAl
+INFO:     127.0.0.1:56734 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:21:03,761 - app.services.reconstruction - INFO - Starting generation task for model 540c15e8-89ea-4971-b4b8-fe3d46b79e45 with 10 images
+2025-08-22 22:21:03,761 - app.services.reconstruction - INFO - Processing 10 images
+2025-08-22 22:21:04,191 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:21:04,192 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:21:04,210 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:21:04,327 - app.services.reconstruction - INFO - Model generation completed for 540c15e8-89ea-4971-b4b8-fe3d46b79e45, saved to storage/models/540c15e8-89ea-4971-b4b8-fe3d46b79e45.glb
+2025-08-22 22:21:04,327 - app.api.websocket - INFO - Sent model_ready notification for 540c15e8-89ea-4971-b4b8-fe3d46b79e45
+INFO:     127.0.0.1:56734 - "GET /api/api/model/540c15e8-89ea-4971-b4b8-fe3d46b79e45/download HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 53702) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 53718) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: fPCylQQFrfNeUixgAAAk
+Client disconnected: K_3fBSGeODfTv0NvAAAl
+INFO:     127.0.0.1:53728 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53734 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
+WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:25:25,625 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [455566]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [489228]
+INFO:     Waiting for application startup.
+2025-08-22 22:25:27,000 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:25:27,000 - app.main - INFO - Initializing services...
+2025-08-22 22:25:27,001 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 60488) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60504) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60508) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60522) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 36080) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 36094) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 48598) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 48602) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: R9KRvTeCArd0yT1_AAAB
+Client connected: CzYhdiun1NIP-9NhAAAE
+Client connected: w5tHnBSEyCfwr4YbAAAF
+Client connected: pdIVIIfs3hHjXwhqAAAH
+Client disconnected: R9KRvTeCArd0yT1_AAAB
+Client disconnected: CzYhdiun1NIP-9NhAAAE
+Client disconnected: w5tHnBSEyCfwr4YbAAAF
+Client disconnected: pdIVIIfs3hHjXwhqAAAH
+Client connected: glXAH4v3aX3O9YkIAAAK
+Client connected: dIZIGU8XcwOo1b8oAAAL
+Client disconnected: glXAH4v3aX3O9YkIAAAK
+Client disconnected: dIZIGU8XcwOo1b8oAAAL
+Client connected: ayFuAn6p_26w7-ilAAAO
+Client connected: 1uzgLo24xk6aEpahAAAP
+INFO:     127.0.0.1:38176 - "OPTIONS /api/upload/batch HTTP/1.1" 200 OK
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_value with data[63:110]
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_field with data[112:124]
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_value with data[126:136]
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:26:55,692 - multipart.multipart - DEBUG - Calling on_part_data with data[140:35330]
+2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[35331:55000]
+2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,694 - multipart.multipart - DEBUG - Calling on_part_data with data[55001:108375]
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_field with data[108419:108438]
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_value with data[108440:108487]
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_field with data[108489:108501]
+2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_header_value with data[108503:108513]
+2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_part_data with data[108517:114686]
+2025-08-22 22:26:55,697 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,697 - multipart.multipart - DEBUG - Calling on_part_data with data[114687:114688]
+2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:48743]
+2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[48744:93018]
+2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[93019:109438]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[109439:113848]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_field with data[113892:113911]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_value with data[113913:113941]
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_part_data with data[113945:113972]
+2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:38176 - "POST /api/upload/batch HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54606 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
+2025-08-22 22:27:52,998 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:27:52,999 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:27:52,999 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:27:53,001 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:27:53,001 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:27:53,002 - multipart.multipart - DEBUG - Calling on_part_data with data[139:45721]
+2025-08-22 22:27:53,002 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[45722:77823]
+2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[77824:114688]
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
+2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
+2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:54606 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54620 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_755be294-4110-42e9-92dd-587d6186b99d.jpg HTTP/1.1" 200 OK
+2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[139:38728]
+2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[38729:78850]
+2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_data with data[78851:98304]
+2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_data with data[0:10070]
+2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_field with data[10114:10133]
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_value with data[10135:10163]
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_part_data with data[10167:10194]
+2025-08-22 22:28:01,751 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:28:01,751 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:52076 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52086 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ba1014f6-3205-4305-859c-aaeb8b822739.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52076 - "OPTIONS /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52076 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:28:03,290 - app.services.reconstruction - INFO - Starting generation task for model ebd79590-2baf-4f16-add5-790a254b2ba0 with 12 images
+2025-08-22 22:28:03,290 - app.services.reconstruction - INFO - Processing 12 images
+2025-08-22 22:28:03,802 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
+2025-08-22 22:28:03,803 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:28:03,821 - trimesh - DEBUG - Exporting 12 faces as GLB
+2025-08-22 22:28:03,937 - app.services.reconstruction - INFO - Model generation completed for ebd79590-2baf-4f16-add5-790a254b2ba0, saved to storage/models/ebd79590-2baf-4f16-add5-790a254b2ba0.glb
+2025-08-22 22:28:03,938 - app.api.websocket - INFO - Sent model_ready notification for ebd79590-2baf-4f16-add5-790a254b2ba0
+INFO:     127.0.0.1:52076 - "GET /api/api/model/ebd79590-2baf-4f16-add5-790a254b2ba0/download HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
+    await self.default(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
+    raise HTTPException(status_code=404)
+starlette.exceptions.HTTPException: 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
+    await self.other_asgi_app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 45904) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 45920) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: ayFuAn6p_26w7-ilAAAO
+Client disconnected: 1uzgLo24xk6aEpahAAAP
+INFO:     127.0.0.1:45930 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_755be294-4110-42e9-92dd-587d6186b99d.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:45930 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ba1014f6-3205-4305-859c-aaeb8b822739.jpg HTTP/1.1" 304 Not Modified

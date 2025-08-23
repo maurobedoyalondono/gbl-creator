@@ -14,8 +14,10 @@ from concurrent.futures import ThreadPoolExecutor
 import time
 
 from ..models.schemas import ModelSettings
+from ..config import get_settings
 
 logger = logging.getLogger(__name__)
+settings = get_settings()
 
 
 class ReconstructionService:
@@ -79,7 +81,18 @@ class ReconstructionService:
             # Step 5: Export to GLB
             self.processing_status[model_id]['progress'] = 95
             self.processing_status[model_id]['message'] = 'Exporting to GLB'
-            glb_path = await self.glb_generator.generate_glb(model_id, textured_mesh)
+            
+            # Export to GLB using trimesh
+            from ..config import get_settings
+            settings = get_settings()
+            
+            # Create models directory if not exists
+            models_dir = Path(settings.MODELS_PATH)
+            models_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Save mesh as GLB
+            glb_path = models_dir / f"{model_id}.glb"
+            textured_mesh.export(str(glb_path))
             
             # Update final status
             self.processing_status[model_id] = {
@@ -145,7 +158,18 @@ class ReconstructionService:
             
             # Export to GLB
             self.processing_status[batch_id]['progress'] = 95
-            glb_path = await self.glb_generator.generate_glb(batch_id, textured_mesh)
+            
+            # Export to GLB using trimesh
+            from ..config import get_settings
+            settings = get_settings()
+            
+            # Create models directory if not exists
+            models_dir = Path(settings.MODELS_PATH)
+            models_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Save mesh as GLB
+            glb_path = models_dir / f"{batch_id}.glb"
+            textured_mesh.export(str(glb_path))
             
             # Update final status
             self.processing_status[batch_id] = {
@@ -180,8 +204,8 @@ class ReconstructionService:
         img = Image.open(image_path)
         img = img.convert('RGB')
         
-        # Resize to target size
-        target_size = (settings.image_process_size, settings.image_process_size)
+        # Resize to target size (512x512 default)
+        target_size = (512, 512)
         img = img.resize(target_size, Image.Resampling.LANCZOS)
         
         # Convert to numpy array and normalize
@@ -251,7 +275,8 @@ class ReconstructionService:
             'medium': 25000,
             'high': 50000
         }
-        target_faces = quality_faces.get(settings.mesh_quality, 25000)
+        # Use medium quality as default for now
+        target_faces = quality_faces.get('medium', 25000)
         
         # Simplify mesh if needed
         if len(mesh.faces) > target_faces:
@@ -295,7 +320,7 @@ class ReconstructionService:
             uv = np.column_stack([u, v])
             
             # Create texture from reference image
-            texture_size = settings.texture_size
+            texture_size = 1024  # Default texture size
             texture_image = Image.fromarray((reference_image * 255).astype(np.uint8))
             texture_image = texture_image.resize((texture_size, texture_size))
             
@@ -813,6 +838,8 @@ class ReconstructionService:
             quality: Quality setting
         """
         try:
+            logger.info(f"Starting generation task for model {model_id} with {len(image_files)} images")
+            
             # Update status to processing
             self.processing_status[model_id].update({
                 'status': 'processing',
@@ -821,25 +848,35 @@ class ReconstructionService:
             })
             
             if len(image_files) == 1:
+                logger.info(f"Processing single image: {image_files[0]}")
                 # Single image reconstruction
                 result = await self.process_single_image(model_id, image_files[0])
             else:
+                logger.info(f"Processing {len(image_files)} images")
                 # Multi-image reconstruction
                 image_info = [{'path': str(p)} for p in image_files]
                 result = await self.process_batch_images(model_id, image_info)
             
             if result:
+                logger.info(f"Model generation completed for {model_id}, saved to {result}")
                 self.processing_status[model_id].update({
                     'status': 'completed',
                     'progress': 1.0,
                     'message': 'Model generation completed',
                     'glb_path': str(result)
                 })
+                
+                # Send WebSocket notification if available
+                try:
+                    from ..api.websocket import emit_model_ready
+                    await emit_model_ready(model_id, str(result))
+                except Exception as ws_error:
+                    logger.warning(f"Failed to send WebSocket notification: {ws_error}")
             else:
                 raise Exception("Model generation failed")
                 
         except Exception as e:
-            logger.error(f"Generation task failed for model {model_id}: {e}")
+            logger.error(f"Generation task failed for model {model_id}: {e}", exc_info=True)
             self.processing_status[model_id].update({
                 'status': 'failed',
                 'progress': 0.0,

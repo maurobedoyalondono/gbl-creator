@@ -2,9 +2,10 @@
 
 from fastapi import APIRouter, HTTPException, Depends, status
 from fastapi.responses import FileResponse, JSONResponse
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 import uuid
 from pathlib import Path
+from datetime import datetime
 
 from ..config import get_settings
 from ..models.schemas import (
@@ -222,3 +223,31 @@ async def get_project_status(project_id: str):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to get project status: {str(e)}"
         )
+
+
+@router.get("/health")
+async def health_check() -> Dict[str, Any]:
+    """Health check endpoint"""
+    return {
+        "status": "healthy",
+        "timestamp": datetime.now().isoformat(),
+        "service": "GLB Creator API",
+        "version": settings.APP_VERSION
+    }
+
+
+@router.get("/info")
+async def api_info() -> Dict[str, Any]:
+    """API information endpoint"""
+    return {
+        "name": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "description": "Generate 3D GLB models from 2D images",
+        "endpoints": {
+            "upload": "/api/upload",
+            "generate": "/api/generate",
+            "models": "/api/model",
+            "guidance": "/api/guidance",
+            "projects": "/api/projects"
+        }
+    }

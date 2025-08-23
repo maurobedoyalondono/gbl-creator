@@ -101,6 +101,8 @@ export const useUpload = (options: UseUploadOptions = {}) => {
         ...prev,
         isUploading: false,
         progress: 100,
+        validFiles: [],  // Clear valid files after successful upload
+        invalidFiles: [],  // Clear invalid files too
       }))
 
       onComplete?.(resultProjectId)

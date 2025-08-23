@@ -17,7 +17,12 @@ import { useModelStore } from '@/stores/modelStore';
 
 // Model component that loads and displays the GLB
 function Model({ url }: { url: string }) {
-  const gltf = useGLTF(url);
+  // Construct full URL for the GLB file
+  // Remove /api prefix since the backend URL already includes it
+  const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:8000';
+  const fullUrl = url.startsWith('http') ? url : `${apiBase}/api${url}`;
+  console.log('Loading GLB from:', fullUrl);
+  const gltf = useGLTF(fullUrl);
   const modelRef = useRef<THREE.Group>(null);
   const { setModelStats } = useModelStore();
 
@@ -140,13 +145,14 @@ function Scene({ modelUrl }: { modelUrl?: string }) {
 
 export default function ModelViewer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { currentModel, isLoading } = useModelStore();
+  const { selectedModel, currentProject, isLoading } = useModelStore();
+  const currentModel = currentProject?.models?.find(m => m.id === selectedModel);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     // Reset error when model changes
     setError(null);
-  }, [currentModel?.glbUrl]);
+  }, [currentModel?.glb_url]);
 
   const handleError = (error: Error) => {
     console.error('3D Viewer Error:', error);
@@ -156,7 +162,7 @@ export default function ModelViewer() {
   return (
     <div className="relative w-full h-full bg-gray-100 dark:bg-gray-900 rounded-lg overflow-hidden">
       {/* Loading overlay */}
-      {isLoading && (
+      {false && (
         <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-xl">
             <div className="flex items-center space-x-4">
@@ -196,7 +202,7 @@ export default function ModelViewer() {
         onError={handleError}
         className="w-full h-full"
       >
-        <Scene modelUrl={currentModel?.glbUrl} />
+        <Scene modelUrl={currentModel?.glb_url} />
       </Canvas>
 
       {/* No model message */}
