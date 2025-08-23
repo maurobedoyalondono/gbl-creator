@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
 import UploadZone from '@/components/upload/UploadZone';
 import FileList from '@/components/upload/FileList';
 import ProgressBar from '@/components/upload/ProgressBar';
@@ -12,21 +11,9 @@ import Recommendations from '@/components/guidance/Recommendations';
 import ColorPicker from '@/components/customization/ColorPicker';
 import ScaleSlider from '@/components/customization/ScaleSlider';
 import QualitySelect from '@/components/customization/QualitySelect';
+import ModelViewer from '@/components/viewer/ModelViewer';
 import { useModelStore } from '@/stores/modelStore';
 import { useWebSocket, useModelProcessing } from '@/hooks/useWebSocket';
-
-// Dynamic import for 3D viewer to avoid SSR issues
-const ModelViewer = dynamic(
-  () => import('@/components/viewer/ModelViewer'),
-  { 
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-900 rounded-lg">
-        <div className="animate-pulse text-gray-500">Loading 3D Viewer...</div>
-      </div>
-    )
-  }
-);
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'upload' | 'customize' | 'guidance'>('upload');
