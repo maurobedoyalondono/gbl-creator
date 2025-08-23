@@ -162,3 +162,6 @@ reconstructions/
 secrets.json
 credentials.json
 service-account.json
+
+frontend/*.log
+backend/*.log
