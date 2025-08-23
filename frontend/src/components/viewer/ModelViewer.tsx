@@ -15,6 +15,11 @@ import {
 import * as THREE from 'three';
 import { useModelStore } from '@/stores/modelStore';
 
+// Preload function to cache GLB models
+useGLTF.preload = (url: string) => {
+  // Optional: implement preloading if needed
+};
+
 // Model component that loads and displays the GLB
 const Model = React.memo(function Model({ url }: { url: string }) {
   // Construct full URL for the GLB file
@@ -67,6 +72,25 @@ const Model = React.memo(function Model({ url }: { url: string }) {
         center: box.getCenter(new THREE.Vector3())
       });
     }
+    
+    // Cleanup function
+    return () => {
+      // Dispose of geometries and materials when component unmounts
+      if (gltf.scene) {
+        gltf.scene.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.geometry?.dispose();
+            if (child.material) {
+              if (Array.isArray(child.material)) {
+                child.material.forEach(material => material.dispose());
+              } else {
+                child.material.dispose();
+              }
+            }
+          }
+        });
+      }
+    };
   }, [gltf.scene, setModelStats]);
 
   // Auto-rotate animation
@@ -82,6 +106,7 @@ const Model = React.memo(function Model({ url }: { url: string }) {
         ref={modelRef}
         object={gltf.scene} 
         scale={modelScale}
+        dispose={null}
       />
     </Center>
   );
@@ -162,13 +187,91 @@ const Scene = React.memo(function Scene({ modelUrl }: { modelUrl?: string }) {
   );
 });
 
-const ModelViewer = React.memo(function ModelViewer() {
+// Canvas wrapper component with proper cleanup
+const CanvasWrapper = React.memo(function CanvasWrapper({ 
+  modelUrl, 
+  onError 
+}: { 
+  modelUrl?: string; 
+  onError: (error: Error) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mounted, setMounted] = useState(true);
+
+  useEffect(() => {
+    // Set mounted state
+    setMounted(true);
+    
+    // Cleanup function
+    return () => {
+      setMounted(false);
+      // Clean up WebGL context
+      if (canvasRef.current) {
+        const gl = canvasRef.current.getContext('webgl2') || canvasRef.current.getContext('webgl');
+        if (gl && gl.getExtension('WEBGL_lose_context')) {
+          // Don't force lose context, let React Three Fiber handle it
+          // gl.getExtension('WEBGL_lose_context').loseContext();
+        }
+      }
+    };
+  }, []);
+
+  if (!mounted) return null;
+
+  return (
+    <Canvas
+      ref={canvasRef}
+      shadows
+      dpr={[1, 2]}
+      camera={{ position: [5, 5, 5], fov: 50 }}
+      onError={onError}
+      className="w-full h-full"
+      gl={{
+        antialias: true,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance",
+        failIfMajorPerformanceCaveat: false
+      }}
+      frameloop="demand"
+      onCreated={(state) => {
+        // Set up the renderer
+        state.gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        
+        // Add context lost/restored handlers
+        const canvas = state.gl.domElement;
+        
+        const handleContextLost = (event: Event) => {
+          event.preventDefault();
+          console.log('WebGL context lost, attempting to restore...');
+        };
+        
+        const handleContextRestored = () => {
+          console.log('WebGL context restored');
+        };
+        
+        canvas.addEventListener('webglcontextlost', handleContextLost);
+        canvas.addEventListener('webglcontextrestored', handleContextRestored);
+        
+        // Store cleanup function
+        return () => {
+          canvas.removeEventListener('webglcontextlost', handleContextLost);
+          canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+        };
+      }}
+    >
+      <Scene modelUrl={modelUrl} />
+    </Canvas>
+  );
+});
+
+const ModelViewer = React.memo(function ModelViewer() {
   const selectedModel = useModelStore((state) => state.selectedModel);
   const currentProject = useModelStore((state) => state.currentProject);
   const isLoading = useModelStore((state) => state.isLoading);
   const currentModel = currentProject?.models?.find(m => m.id === selectedModel);
   const [error, setError] = useState<string | null>(null);
+  const [key, setKey] = useState(0);
   
   // Stable model URL to prevent Canvas re-mounts
   const [modelUrl, setModelUrl] = useState<string | undefined>(undefined);
@@ -184,6 +287,24 @@ const ModelViewer = React.memo(function ModelViewer() {
   const handleError = useCallback((error: Error) => {
     console.error('3D Viewer Error:', error);
     setError('Failed to load 3D model');
+    // Force remount of canvas on error
+    setKey(prev => prev + 1);
+  }, []);
+
+  // Handle WebSocket reconnection
+  useEffect(() => {
+    const handleReconnect = () => {
+      console.log('WebSocket reconnected, refreshing viewer...');
+      // Don't force remount on WebSocket reconnection
+      // setKey(prev => prev + 1);
+    };
+
+    // Listen for custom WebSocket events if needed
+    window.addEventListener('ws-reconnect', handleReconnect);
+    
+    return () => {
+      window.removeEventListener('ws-reconnect', handleReconnect);
+    };
   }, []);
 
   return (
@@ -199,27 +320,22 @@ const ModelViewer = React.memo(function ModelViewer() {
             </div>
             <p className="text-gray-700 dark:text-gray-300 text-center">{error}</p>
             <button 
-              onClick={() => setError(null)}
+              onClick={() => {
+                setError(null);
+                setKey(prev => prev + 1); // Force remount after error
+              }}
               className="mt-4 w-full px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
             >
-              Dismiss
+              Retry
             </button>
           </div>
         </div>
       )}
 
-      {/* Canvas - always mounted */}
-      <Canvas
-        ref={canvasRef}
-        shadows
-        dpr={[1, 2]}
-        camera={{ position: [5, 5, 5], fov: 50 }}
-        onError={handleError}
-        className="w-full h-full"
-        key="canvas" // Stable key to prevent unmounting
-      >
-        <Scene modelUrl={modelUrl} />
-      </Canvas>
+      {/* Canvas wrapper with key for controlled remounting */}
+      <div key={key} className="w-full h-full">
+        <CanvasWrapper modelUrl={modelUrl} onError={handleError} />
+      </div>
 
       {/* No model message */}
       {!currentModel && !isLoading && (
