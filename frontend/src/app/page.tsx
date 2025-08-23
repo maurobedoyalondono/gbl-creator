@@ -50,7 +50,7 @@ export default function Home() {
   const uploadedFiles = uploadedImages.map(img => ({
     id: img.id,
     file: new File([], img.filename), // Placeholder file object
-    preview: `/api/images/${img.id}/thumbnail`, // Thumbnail URL
+    preview: '', // No thumbnail for now
     status: 'uploaded' as const,
     progress: 100,
     error: undefined
@@ -134,14 +134,56 @@ export default function Home() {
                       <FileList 
                         images={uploadedFiles} 
                         onRemove={(id) => {
-                          // TODO: Implement remove file
-                          console.log('Remove file:', id);
+                          // Remove file from current project
+                          const store = useModelStore.getState();
+                          if (store.currentProject) {
+                            const updatedImages = store.currentProject.images.filter(img => img.id !== id);
+                            store.updateProject(store.currentProject.id, { images: updatedImages });
+                          }
                         }}
                         onClear={() => {
-                          // TODO: Implement clear all
-                          console.log('Clear all files');
+                          // Clear all files from current project
+                          const store = useModelStore.getState();
+                          if (store.currentProject) {
+                            store.updateProject(store.currentProject.id, { images: [] });
+                          }
                         }}
                       />
+                      
+                      {/* Generate Model Button */}
+                      {!isProcessing && !currentModel && (
+                        <button
+                          onClick={async () => {
+                            // Generate 3D model from uploaded images
+                            const store = useModelStore.getState();
+                            
+                            // Create project if it doesn't exist
+                            let projectId = store.currentProject?.id;
+                            if (!projectId) {
+                              projectId = store.createProject('My 3D Model', 'Generated from uploaded images');
+                            }
+                            
+                            if (projectId) {
+                              try {
+                                console.log('Generating model for project:', projectId);
+                                await store.generateModel(projectId);
+                              } catch (error) {
+                                console.error('Failed to generate model:', error);
+                                alert('Failed to generate model: ' + (error as any).message);
+                              }
+                            }
+                          }}
+                          className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
+                        >
+                          <div className="flex items-center justify-center space-x-2">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                            </svg>
+                            <span>Generate 3D Model</span>
+                          </div>
+                        </button>
+                      )}
+                      
                       {isProcessing && <ProgressBar progress={processingProgress} />}
                     </>
                   )}
