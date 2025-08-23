@@ -89,7 +89,7 @@ function Model({ url }: { url: string }) {
       <primitive 
         ref={modelRef}
         object={gltf.scene} 
-        scale={modelScale}
+        scale={modelScale * 6}
       />
     </Center>
   );

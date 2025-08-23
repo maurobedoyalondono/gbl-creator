@@ -234,8 +234,9 @@ export const useModelStore = create<ModelStore>()(
             let targetProjectId = projectId || get().currentProject?.id
             
             if (!targetProjectId) {
-              // Create a new project if none exists
-              targetProjectId = get().createProject(`Project ${Date.now()}`)
+              // Don't create a project automatically - require user to create one first
+              get().setError('Please create a project first')
+              throw new Error('No project selected')
             }
 
             let result

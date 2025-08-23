@@ -25,7 +25,7 @@ const ScaleSlider: React.FC<ScaleSliderProps> = ({
   disabled = false,
   showPresets = true
 }) => {
-  const [inputValue, setInputValue] = useState(value.toString());
+  const [inputValue, setInputValue] = useState((value || 1).toString());
 
   // Scale presets for common use cases
   const scalePresets = [

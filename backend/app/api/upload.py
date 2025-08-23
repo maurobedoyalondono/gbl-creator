@@ -139,9 +139,11 @@ async def upload_batch_images(
     """
     try:
         # Validate batch size
-        total_size = sum(await file.read() for file in files)
+        total_size = 0
         for file in files:
-            await file.seek(0)  # Reset file pointers
+            content = await file.read()
+            total_size += len(content)
+            await file.seek(0)  # Reset file pointer
             
         if not validate_batch_size(len(files), total_size):
             raise HTTPException(

@@ -204,35 +204,41 @@ const Stats: React.FC<StatsProps> = ({
             </h4>
             <div className="bg-gray-50 rounded-lg p-4">
               <div className="grid grid-cols-1 gap-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">💾</span>
-                    File Size
-                  </span>
-                  <span className="text-sm font-medium text-gray-900">
-                    {formatFileSize(metadata.file_size)}
-                  </span>
-                </div>
+                {metadata.file_size !== undefined && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600 flex items-center">
+                      <span className="mr-2">💾</span>
+                      File Size
+                    </span>
+                    <span className="text-sm font-medium text-gray-900">
+                      {formatFileSize(metadata.file_size)}
+                    </span>
+                  </div>
+                )}
                 
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">🖼️</span>
-                    Texture Size
-                  </span>
-                  <span className="text-sm font-medium text-gray-900">
-                    {metadata.texture_size[0]} × {metadata.texture_size[1]}
-                  </span>
-                </div>
+                {metadata.texture_size && (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600 flex items-center">
+                        <span className="mr-2">🖼️</span>
+                        Texture Size
+                      </span>
+                      <span className="text-sm font-medium text-gray-900">
+                        {metadata.texture_size[0]} × {metadata.texture_size[1]}
+                      </span>
+                    </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600 flex items-center">
-                    <span className="mr-2">📊</span>
-                    Texture Memory
-                  </span>
-                  <span className="text-sm font-medium text-gray-900">
-                    {formatFileSize(metadata.texture_size[0] * metadata.texture_size[1] * 4)}
-                  </span>
-                </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600 flex items-center">
+                        <span className="mr-2">📊</span>
+                        Texture Memory
+                      </span>
+                      <span className="text-sm font-medium text-gray-900">
+                        {formatFileSize(metadata.texture_size[0] * metadata.texture_size[1] * 4)}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -263,45 +269,49 @@ const Stats: React.FC<StatsProps> = ({
                 </div>
 
                 {/* Texture Quality */}
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-gray-600">Texture Resolution</span>
-                    <span className="text-xs font-medium text-gray-900">
-                      {Math.max(metadata.texture_size[0], metadata.texture_size[1]) >= 2048 ? 'High' : 
-                       Math.max(metadata.texture_size[0], metadata.texture_size[1]) >= 1024 ? 'Medium' : 'Basic'}
-                    </span>
+                {metadata.texture_size && (
+                  <div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-xs text-gray-600">Texture Resolution</span>
+                      <span className="text-xs font-medium text-gray-900">
+                        {Math.max(metadata.texture_size[0], metadata.texture_size[1]) >= 2048 ? 'High' : 
+                         Math.max(metadata.texture_size[0], metadata.texture_size[1]) >= 1024 ? 'Medium' : 'Basic'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div
+                        className="bg-green-500 h-1.5 rounded-full"
+                        style={{
+                          width: `${Math.min((Math.max(metadata.texture_size[0], metadata.texture_size[1]) / 4096) * 100, 100)}%`
+                        }}
+                      />
+                    </div>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-1.5">
-                    <div
-                      className="bg-green-500 h-1.5 rounded-full"
-                      style={{
-                        width: `${Math.min((Math.max(metadata.texture_size[0], metadata.texture_size[1]) / 4096) * 100, 100)}%`
-                      }}
-                    />
-                  </div>
-                </div>
+                )}
 
                 {/* File Optimization */}
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-gray-600">File Optimization</span>
-                    <span className="text-xs font-medium text-gray-900">
-                      {metadata.file_size < 5 * 1024 * 1024 ? 'Optimized' : 
-                       metadata.file_size < 20 * 1024 * 1024 ? 'Good' : 'Large'}
-                    </span>
+                {metadata.file_size !== undefined && (
+                  <div>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-xs text-gray-600">File Optimization</span>
+                      <span className="text-xs font-medium text-gray-900">
+                        {metadata.file_size < 5 * 1024 * 1024 ? 'Optimized' : 
+                         metadata.file_size < 20 * 1024 * 1024 ? 'Good' : 'Large'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div
+                        className={`h-1.5 rounded-full ${
+                          metadata.file_size < 5 * 1024 * 1024 ? 'bg-green-500' :
+                          metadata.file_size < 20 * 1024 * 1024 ? 'bg-yellow-500' : 'bg-red-500'
+                        }`}
+                        style={{
+                          width: `${100 - Math.min((metadata.file_size / (50 * 1024 * 1024)) * 100, 90)}%`
+                        }}
+                      />
+                    </div>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-1.5">
-                    <div
-                      className={`h-1.5 rounded-full ${
-                        metadata.file_size < 5 * 1024 * 1024 ? 'bg-green-500' :
-                        metadata.file_size < 20 * 1024 * 1024 ? 'bg-yellow-500' : 'bg-red-500'
-                      }`}
-                      style={{
-                        width: `${100 - Math.min((metadata.file_size / (50 * 1024 * 1024)) * 100, 90)}%`
-                      }}
-                    />
-                  </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
@@ -322,7 +332,7 @@ const Stats: React.FC<StatsProps> = ({
                   </div>
                 )}
                 
-                {metadata.file_size > 20 * 1024 * 1024 && (
+                {metadata.file_size && metadata.file_size > 20 * 1024 * 1024 && (
                   <div className="flex items-start">
                     <span className="text-blue-600 mr-2">📊</span>
                     <p className="text-xs text-blue-700">
@@ -331,7 +341,7 @@ const Stats: React.FC<StatsProps> = ({
                   </div>
                 )}
                 
-                {Math.max(metadata.texture_size[0], metadata.texture_size[1]) > 2048 && (
+                {metadata.texture_size && Math.max(metadata.texture_size[0], metadata.texture_size[1]) > 2048 && (
                   <div className="flex items-start">
                     <span className="text-blue-600 mr-2">🖼️</span>
                     <p className="text-xs text-blue-700">

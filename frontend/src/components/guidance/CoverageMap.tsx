@@ -39,7 +39,7 @@ const CoverageMap: React.FC<CoverageMapProps> = ({ images, className = '' }) => 
   // In a real implementation, this would analyze image EXIF data, 
   // or use computer vision to determine camera angles
   const analyzedAngles = useMemo(() => {
-    if (images.length === 0) return coverageAngles;
+    if (!images || images.length === 0) return coverageAngles;
 
     // Simple simulation: mark some angles as covered based on number of images
     return coverageAngles.map((angle, index) => ({

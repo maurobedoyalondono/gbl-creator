@@ -268,8 +268,11 @@ class ReconstructionService:
                         # Convert pixel to 3D point
                         z = dist[y, x] * 0.3  # Scale depth
                         px = (x - width/2) / width
-                        py = (height/2 - y) / height
-                        points.append([px, py, z])
+                        # Fix orientation: top of image should be top of model
+                        # Image top (y=0) should map to positive Y (up in 3D)
+                        # Image bottom (y=height) should map to negative Y (down in 3D)
+                        py = (y - height/2) / height  # Simple mapping without negation
+                        points.append([px, -py, z])  # Negate py to flip correctly
             
             if len(points) > 10:
                 points = np.array(points)
@@ -298,6 +301,9 @@ class ReconstructionService:
                 # Create final mesh with volume
                 mesh = trimesh.Trimesh(vertices=all_vertices, 
                                       faces=np.vstack([tri.simplices, back_faces]))
+                
+                # Fix normals to ensure they point outward
+                mesh.fix_normals()
                 
                 # Smooth the mesh
                 mesh = trimesh.smoothing.filter_laplacian(mesh, iterations=1)
@@ -334,10 +340,10 @@ class ReconstructionService:
         if not images:
             return trimesh.creation.icosphere(subdivisions=3, radius=0.5)
         
-        # Generate meshes from each view
+        # Generate meshes from ALL views - use all uploaded images
         view_meshes = []
-        for i, img in enumerate(images[:4]):  # Limit to 4 views for performance
-            logger.info(f"Processing view {i+1}/{min(len(images), 4)}")
+        for i, img in enumerate(images):  # Process ALL images, not just 4
+            logger.info(f"Processing view {i+1}/{len(images)}")
             mesh = await self._generate_mesh_from_image(img)
             
             # Rotate mesh based on view index to simulate different angles

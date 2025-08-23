@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ToastProvider } from "@/hooks/useToast";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -43,9 +44,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full bg-gray-50 text-gray-900 selection:bg-blue-100 selection:text-blue-900`}
       >
-        <div id="root" className="min-h-full">
-          {children}
-        </div>
+        <ToastProvider>
+          <div id="root" className="min-h-full">
+            {children}
+          </div>
+        </ToastProvider>
         
         {/* Global loading indicator */}
         <div id="loading-indicator" className="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">

@@ -12,11 +12,14 @@ import ColorPicker from '@/components/customization/ColorPicker';
 import ScaleSlider from '@/components/customization/ScaleSlider';
 import QualitySelect from '@/components/customization/QualitySelect';
 import ModelViewer from '@/components/viewer/ModelViewer';
+import ProjectManager from '@/components/projects/ProjectManager';
 import { useModelStore } from '@/stores/modelStore';
 import { useWebSocket, useModelProcessing } from '@/hooks/useWebSocket';
+import { useToast } from '@/hooks/useToast';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'upload' | 'customize' | 'guidance'>('upload');
+  const { showSuccess, showError, showWarning } = useToast();
   const { 
     currentProject, 
     uploadProgress,
@@ -24,7 +27,8 @@ export default function Home() {
     error,
     selectedModel,
     viewerSettings,
-    updateViewerSettings
+    updateViewerSettings,
+    modelStats
   } = useModelStore();
   
   // Derive state from currentProject
@@ -139,6 +143,9 @@ export default function Home() {
           {/* Left Panel - Controls */}
           <div className="lg:col-span-1 space-y-6">
             
+            {/* Project Manager - Always visible */}
+            <ProjectManager />
+            
             {/* Tab Navigation */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-1">
               <div className="flex space-x-1">
@@ -162,8 +169,18 @@ export default function Home() {
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
               {activeTab === 'upload' && (
                 <div className="space-y-6">
-                  <UploadZone />
-                  {uploadedFiles.length > 0 && (
+                  {!currentProject ? (
+                    <div className="text-center py-8">
+                      <svg className="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      <p className="text-gray-600 dark:text-gray-400 mb-2">No project selected</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-500">Create or select a project to start uploading images</p>
+                    </div>
+                  ) : (
+                    <>
+                      <UploadZone />
+                      {uploadedFiles.length > 0 && (
                     <>
                       <FileList 
                         images={uploadedFiles} 
@@ -185,26 +202,25 @@ export default function Home() {
                       />
                       
                       {/* Generate Model Button */}
-                      {!isProcessing && uploadedFiles.length > 0 && (
+                      {!isProcessing && uploadedFiles.length > 0 && currentProject && (
                         <button
                           onClick={async () => {
                             // Generate 3D model from uploaded images
                             const store = useModelStore.getState();
+                            const projectId = store.currentProject?.id;
                             
-                            // Create project if it doesn't exist
-                            let projectId = store.currentProject?.id;
                             if (!projectId) {
-                              projectId = store.createProject('My 3D Model', 'Generated from uploaded images');
+                              showWarning('No Project Selected', 'Please create or select a project first');
+                              return;
                             }
                             
-                            if (projectId) {
-                              try {
-                                console.log('Generating model for project:', projectId);
-                                await store.generateModel(projectId);
-                              } catch (error) {
-                                console.error('Failed to generate model:', error);
-                                alert('Failed to generate model: ' + (error as any).message);
-                              }
+                            try {
+                              console.log('Generating model for project:', projectId);
+                              showSuccess('Model Generation Started', 'Your 3D model is being generated...');
+                              await store.generateModel(projectId);
+                            } catch (error) {
+                              console.error('Failed to generate model:', error);
+                              showError('Generation Failed', (error as any).message || 'Failed to generate model');
                             }
                           }}
                           className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
@@ -219,6 +235,8 @@ export default function Home() {
                       )}
                       
                       {isProcessing && <ProgressBar progress={processingProgress} />}
+                    </>
+                  )}
                     </>
                   )}
                 </div>
@@ -275,7 +293,7 @@ export default function Home() {
             {/* Model Stats */}
             {currentModel && (
               <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-                <Stats />
+                <Stats metadata={modelStats} />
               </div>
             )}
           </div>
