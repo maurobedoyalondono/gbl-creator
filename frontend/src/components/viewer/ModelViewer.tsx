@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState, Suspense } from 'react';
+import React, { useEffect, useRef, useState, Suspense, useCallback } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { 
   OrbitControls, 
@@ -16,15 +16,21 @@ import * as THREE from 'three';
 import { useModelStore } from '@/stores/modelStore';
 
 // Model component that loads and displays the GLB
-function Model({ url }: { url: string }) {
+const Model = React.memo(function Model({ url }: { url: string }) {
   // Construct full URL for the GLB file
-  // Remove /api prefix since the backend URL already includes it
-  const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:8000';
-  const fullUrl = url.startsWith('http') ? url : `${apiBase}/api${url}`;
-  console.log('Loading GLB from:', fullUrl);
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+  // URL from backend is like "/model/{id}/download", need to prepend API base
+  const fullUrl = url.startsWith('http') ? url : `${apiBase}${url}`;
+  
+  // Only log on initial load, not on every re-render
+  useEffect(() => {
+    console.log('Loading GLB from URL:', fullUrl);
+  }, [fullUrl]);
+  
   const gltf = useGLTF(fullUrl);
   const modelRef = useRef<THREE.Group>(null);
-  const { setModelStats } = useModelStore();
+  const { setModelStats, viewerSettings } = useModelStore();
+  const { modelScale, autoRotate } = viewerSettings;
 
   useEffect(() => {
     if (gltf.scene) {
@@ -53,27 +59,33 @@ function Model({ url }: { url: string }) {
           z: size.z
         }
       });
+      
+      // Log the loaded model for debugging
+      console.log('GLB loaded successfully:', gltf);
+      console.log('Model bounds:', {
+        size: { x: size.x, y: size.y, z: size.z },
+        center: box.getCenter(new THREE.Vector3())
+      });
     }
-  }, [gltf, setModelStats]);
+  }, [gltf.scene, setModelStats]);
 
   // Auto-rotate animation
   useFrame((state, delta) => {
-    const { autoRotate } = useModelStore.getState().viewerSettings;
     if (autoRotate && modelRef.current) {
       modelRef.current.rotation.y += delta * 0.5;
     }
   });
-
+  
   return (
     <Center>
       <primitive 
         ref={modelRef}
         object={gltf.scene} 
-        scale={useModelStore.getState().viewerSettings.modelScale}
+        scale={modelScale}
       />
     </Center>
   );
-}
+});
 
 // Loading component
 function LoadingModel() {
@@ -85,20 +97,26 @@ function LoadingModel() {
   );
 }
 
+// Separate background component to isolate color changes
+function Background() {
+  const backgroundColor = useModelStore((state) => state.viewerSettings.backgroundColor);
+  return <color attach="background" args={[backgroundColor]} />;
+}
+
+// Separate environment component to isolate preset changes  
+function EnvironmentWrapper() {
+  const environmentPreset = useModelStore((state) => state.viewerSettings.environmentPreset);
+  return <Environment preset={environmentPreset as any} background />;
+}
+
 // Scene component with lighting and environment
-function Scene({ modelUrl }: { modelUrl?: string }) {
-  const { 
-    viewerSettings: { 
-      backgroundColor, 
-      showGrid, 
-      showStats,
-      environmentPreset 
-    } 
-  } = useModelStore();
+const Scene = React.memo(function Scene({ modelUrl }: { modelUrl?: string }) {
+  const showGrid = useModelStore((state) => state.viewerSettings.showGrid);
+  const showStats = useModelStore((state) => state.viewerSettings.showStats);
 
   return (
     <>
-      <color attach="background" args={[backgroundColor]} />
+      <Background />
       
       <PerspectiveCamera makeDefault position={[5, 5, 5]} />
       
@@ -125,54 +143,51 @@ function Scene({ modelUrl }: { modelUrl?: string }) {
         />
       )}
 
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[10, 10, 5]} intensity={1.5} castShadow />
+      <pointLight position={[-10, -10, -5]} intensity={0.5} />
       
-      <Environment preset={environmentPreset as any} />
+      <EnvironmentWrapper />
       
-      <Suspense fallback={<LoadingModel />}>
-        {modelUrl ? (
+      {modelUrl && (
+        <Suspense fallback={<LoadingModel />}>
           <Model url={modelUrl} />
-        ) : (
-          <LoadingModel />
-        )}
-      </Suspense>
+        </Suspense>
+      )}
+      
+      {!modelUrl && <LoadingModel />}
 
       {showStats && <DreiStats />}
     </>
   );
-}
+});
 
-export default function ModelViewer() {
+const ModelViewer = React.memo(function ModelViewer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { selectedModel, currentProject, isLoading } = useModelStore();
+  const selectedModel = useModelStore((state) => state.selectedModel);
+  const currentProject = useModelStore((state) => state.currentProject);
+  const isLoading = useModelStore((state) => state.isLoading);
   const currentModel = currentProject?.models?.find(m => m.id === selectedModel);
   const [error, setError] = useState<string | null>(null);
-
+  
+  // Stable model URL to prevent Canvas re-mounts
+  const [modelUrl, setModelUrl] = useState<string | undefined>(undefined);
+  
   useEffect(() => {
-    // Reset error when model changes
-    setError(null);
-  }, [currentModel?.glb_url]);
+    // Only update modelUrl when it actually changes
+    if (currentModel?.glb_url !== modelUrl) {
+      setModelUrl(currentModel?.glb_url);
+      setError(null);
+    }
+  }, [currentModel?.glb_url, modelUrl]);
 
-  const handleError = (error: Error) => {
+  const handleError = useCallback((error: Error) => {
     console.error('3D Viewer Error:', error);
     setError('Failed to load 3D model');
-  };
+  }, []);
 
   return (
     <div className="relative w-full h-full bg-gray-100 dark:bg-gray-900 rounded-lg overflow-hidden">
-      {/* Loading overlay */}
-      {false && (
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-xl">
-            <div className="flex items-center space-x-4">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-              <span className="text-gray-700 dark:text-gray-300">Loading 3D model...</span>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Error overlay */}
       {error && (
         <div className="absolute inset-0 bg-red-50 dark:bg-red-900/20 flex items-center justify-center z-10">
@@ -193,7 +208,7 @@ export default function ModelViewer() {
         </div>
       )}
 
-      {/* Canvas */}
+      {/* Canvas - always mounted */}
       <Canvas
         ref={canvasRef}
         shadows
@@ -201,8 +216,9 @@ export default function ModelViewer() {
         camera={{ position: [5, 5, 5], fov: 50 }}
         onError={handleError}
         className="w-full h-full"
+        key="canvas" // Stable key to prevent unmounting
       >
-        <Scene modelUrl={currentModel?.glb_url} />
+        <Scene modelUrl={modelUrl} />
       </Canvas>
 
       {/* No model message */}
@@ -218,4 +234,6 @@ export default function ModelViewer() {
       )}
     </div>
   );
-}
+});
+
+export default ModelViewer;

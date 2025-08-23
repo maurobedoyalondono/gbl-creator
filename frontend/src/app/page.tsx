@@ -85,14 +85,20 @@ export default function Home() {
   
   // Update model status when we receive WebSocket events
   React.useEffect(() => {
-    if (processingStatus?.model_id && (processingStatus?.status === 'completed' || processingStatus?.model_url)) {
+    if (processingStatus?.model_id && (processingStatus?.status === 'completed' || processingStatus?.model_url || processingStatus?.glb_url)) {
       // Update the model status in the store
       const store = useModelStore.getState();
+      // The URL from WebSocket is like "/api/model/{id}/download"
+      // We need to store just "/model/{id}/download" without the /api prefix
+      let glbUrl = processingStatus.model_url || processingStatus.glb_url;
+      if (glbUrl && glbUrl.startsWith('/api/')) {
+        glbUrl = glbUrl.substring(4); // Remove '/api' prefix
+      }
       store.updateModelStatus(processingStatus.model_id, {
         status: 'completed',
         progress: 1.0,
         message: 'Model ready',
-        glb_url: processingStatus.model_url || processingStatus.glb_url
+        glb_url: glbUrl
       });
       
       // Auto-select the completed model
@@ -192,7 +198,7 @@ export default function Home() {
                       />
                       
                       {/* Generate Model Button */}
-                      {!isProcessing && !currentModel && (
+                      {!isProcessing && uploadedFiles.length > 0 && (
                         <button
                           onClick={async () => {
                             // Generate 3D model from uploaded images

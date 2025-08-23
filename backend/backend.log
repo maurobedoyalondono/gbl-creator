@@ -1,6 +1,6 @@
 INFO:     Will watch for changes in these directories: ['/home/negrito/src/projects/gbl-creator/backend']
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     Started reloader process [442488] using WatchFiles
+INFO:     Started reloader process [537845] using WatchFiles
 /home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
 
 You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
@@ -9,704 +9,84 @@ You may be able to resolve this warning by setting `model_config['protected_name
 
 You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
   warnings.warn(
-INFO:     Started server process [442492]
+INFO:     Started server process [537849]
 INFO:     Waiting for application startup.
-2025-08-22 22:03:07,736 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:03:07,736 - app.main - INFO - Initializing services...
-2025-08-22 22:03:07,737 - app.main - INFO - Application startup complete
+2025-08-22 22:49:28,236 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:49:28,236 - app.main - INFO - Initializing services...
+2025-08-22 22:49:28,237 - app.main - INFO - Application startup complete
 INFO:     Application startup complete.
-INFO:     127.0.0.1:38490 - "GET /api/health HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
-    await app(scope, receive, sender)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
-    await self.default(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
-    raise HTTPException(status_code=404)
-starlette.exceptions.HTTPException: 404: Not Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
-    await self.other_asgi_app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
-    raise exc
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
-    await self.app(scope, receive, _send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
-    await self.app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
-    await response(scope, receive, sender)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'dict' object is not callable
-INFO:     ('127.0.0.1', 38494) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     127.0.0.1:47472 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 51948) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-INFO:     ('127.0.0.1', 38500) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     ('127.0.0.1', 51962) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-INFO:     ('127.0.0.1', 38512) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 43162) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: 0jS4vhKDPYoIN44HAAAB
-Client connected: FPvp8eHv5npeA5yUAAAD
-Client connected: NC8y1fEUqvdB7cc0AAAF
-Client connected: V5Km6zqnrh4GrpkhAAAH
-INFO:     127.0.0.1:42340 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:42340 - "GET /favicon.ico HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
-    await app(scope, receive, sender)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
-    await self.default(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
-    raise HTTPException(status_code=404)
-starlette.exceptions.HTTPException: 404: Not Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
-    await self.other_asgi_app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
-    raise exc
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
-    await self.app(scope, receive, _send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
-    await self.app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
-    await response(scope, receive, sender)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'dict' object is not callable
-INFO:     127.0.0.1:42356 - "GET /api/health HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
-    await app(scope, receive, sender)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
-    await self.default(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
-    raise HTTPException(status_code=404)
-starlette.exceptions.HTTPException: 404: Not Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
-    await self.other_asgi_app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
-    raise exc
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
-    await self.app(scope, receive, _send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
-    await self.app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
-    await response(scope, receive, sender)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'dict' object is not callable
-INFO:     connection closed
-INFO:     connection closed
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 42364) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client disconnected: 0jS4vhKDPYoIN44HAAAB
-Client disconnected: FPvp8eHv5npeA5yUAAAD
-Client disconnected: V5Km6zqnrh4GrpkhAAAH
-Client disconnected: NC8y1fEUqvdB7cc0AAAF
-Client connected: gJHtzfxEspg9of1fAAAJ
-INFO:     127.0.0.1:60724 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
-2025-08-22 22:03:47,580 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:03:47,580 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:03:47,581 - multipart.multipart - DEBUG - Calling on_part_data with data[139:40936]
-2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[40937:47045]
-2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:03:47,582 - multipart.multipart - DEBUG - Calling on_part_data with data[47046:114688]
-2025-08-22 22:03:47,583 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:03:47,584 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
-2025-08-22 22:03:47,585 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:03:47,585 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:60724 - "POST /api/upload/single HTTP/1.1" 200 OK
-INFO:     127.0.0.1:42352 - "GET /api/uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
-    await app(scope, receive, sender)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
-    await self.default(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
-    raise HTTPException(status_code=404)
-starlette.exceptions.HTTPException: 404: Not Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
-    await self.other_asgi_app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
-    raise exc
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
-    await self.app(scope, receive, _send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
-    await self.app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
-    await response(scope, receive, sender)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'dict' object is not callable
-WARNING:  WatchFiles detected changes in 'app/api/routes.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:04:00,976 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [442492]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [444684]
-INFO:     Waiting for application startup.
-2025-08-22 22:04:02,254 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:04:02,255 - app.main - INFO - Initializing services...
-2025-08-22 22:04:02,255 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 46234) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 46240) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: AVqfduvxWO_SldzGAAAB
-Client connected: 1zVIRvxLzEkslcRZAAAD
-INFO:     127.0.0.1:54652 - "OPTIONS /api/generate HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54652 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:04:11,769 - app.services.reconstruction - ERROR - Error processing batch a57064b4-df07-4921-a573-8f5f6b3c6282: 'Settings' object has no attribute 'mesh_quality'
-2025-08-22 22:04:11,771 - app.services.reconstruction - ERROR - Generation task failed for model a57064b4-df07-4921-a573-8f5f6b3c6282: Model generation failed
-WARNING:  WatchFiles detected changes in 'app/api/routes.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:04:18,434 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [444684]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [445378]
-INFO:     Waiting for application startup.
-2025-08-22 22:04:19,774 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:04:19,774 - app.main - INFO - Initializing services...
-2025-08-22 22:04:19,775 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 38618) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 38630) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 58586) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-Client connected: ULDVbCWSXjU0a_zzAAAB
-Client connected: 2jZEVgfkNxhrBagwAAAD
-Client disconnected: ULDVbCWSXjU0a_zzAAAB
-INFO:     127.0.0.1:58590 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 200 OK
-Client connected: xuJfuBlzhr8-CX6bAAAF
-INFO:     127.0.0.1:51400 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:04:47,584 - app.services.reconstruction - ERROR - Error processing batch 94b9d374-c560-4391-957e-8a5d466a2726: 'Settings' object has no attribute 'mesh_quality'
-2025-08-22 22:04:47,586 - app.services.reconstruction - ERROR - Generation task failed for model 94b9d374-c560-4391-957e-8a5d466a2726: Model generation failed
-INFO:     127.0.0.1:37714 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:05:04,240 - app.services.reconstruction - ERROR - Error processing batch f7cdd838-c355-4f4c-b38e-2afa773fa9d7: 'Settings' object has no attribute 'mesh_quality'
-2025-08-22 22:05:04,242 - app.services.reconstruction - ERROR - Generation task failed for model f7cdd838-c355-4f4c-b38e-2afa773fa9d7: Model generation failed
-WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:05:06,935 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [445378]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [447104]
-INFO:     Waiting for application startup.
-2025-08-22 22:05:08,517 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:05:08,517 - app.main - INFO - Initializing services...
-2025-08-22 22:05:08,518 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 37720) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 37734) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: ULxZHzefGZ7EfjYwAAAB
-Client connected: i5hDgGP4U7g-r_CQAAAD
-INFO:     127.0.0.1:42002 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 49784) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client disconnected: ULxZHzefGZ7EfjYwAAAB
-Client disconnected: i5hDgGP4U7g-r_CQAAAD
-Client connected: 62KgtRGQ-lLbuQNLAAAF
-INFO:     127.0.0.1:49790 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_7ebbc8fd-b8fc-4d4e-845b-422fa35d8d8d.jpg HTTP/1.1" 304 Not Modified
-2025-08-22 22:06:13,380 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:06:13,381 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:06:13,382 - multipart.multipart - DEBUG - Calling on_part_data with data[139:74239]
-2025-08-22 22:06:13,383 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:06:13,383 - multipart.multipart - DEBUG - Calling on_part_data with data[74240:120158]
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_field with data[120202:120221]
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_value with data[120223:120251]
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_data with data[120255:120282]
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:06:13,384 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:49800 - "POST /api/upload/single HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49814 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49800 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:06:15,735 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:06:15,737 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:06:15,739 - app.services.reconstruction - ERROR - Error processing batch 959dfd01-14d1-4d04-950f-9a27f361a316: 'Settings' object has no attribute 'texture_size'
-2025-08-22 22:06:15,741 - app.services.reconstruction - ERROR - Generation task failed for model 959dfd01-14d1-4d04-950f-9a27f361a316: Model generation failed
-WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:07:33,709 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [447104]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [452261]
-INFO:     Waiting for application startup.
-2025-08-22 22:07:34,991 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:07:34,991 - app.main - INFO - Initializing services...
-2025-08-22 22:07:34,992 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 38082) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 38084) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:08:03,206 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [452261]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [453241]
-INFO:     Waiting for application startup.
-2025-08-22 22:08:04,476 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:08:04,476 - app.main - INFO - Initializing services...
-2025-08-22 22:08:04,476 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 51806) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 51810) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:08:26,143 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [453241]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [453992]
-INFO:     Waiting for application startup.
-2025-08-22 22:08:27,588 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:08:27,589 - app.main - INFO - Initializing services...
-2025-08-22 22:08:27,589 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 38876) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 38882) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:08:41,240 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [453992]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [454539]
-INFO:     Waiting for application startup.
-2025-08-22 22:08:42,708 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:08:42,708 - app.main - INFO - Initializing services...
-2025-08-22 22:08:42,709 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 52652) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 52658) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:09:11,117 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [454539]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [455566]
-INFO:     Waiting for application startup.
-2025-08-22 22:09:12,724 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:09:12,724 - app.main - INFO - Initializing services...
-2025-08-22 22:09:12,725 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 43154) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 43166) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 51770) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: tN8mtjADsbUQjMybAAAB
-Client connected: AX8WtqICZgeEjRklAAAD
-Client disconnected: AX8WtqICZgeEjRklAAAD
-Client disconnected: tN8mtjADsbUQjMybAAAB
-INFO:     127.0.0.1:51784 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
-Client connected: Ju2c4NJ_kGToxWYKAAAF
-INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:11:30,960 - app.services.reconstruction - INFO - Starting generation task for model 3d91c3bb-3726-4771-9e69-8eb16f1ccec3 with 9 images
-2025-08-22 22:11:30,960 - app.services.reconstruction - INFO - Processing 9 images
-2025-08-22 22:11:31,342 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:11:31,344 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:11:31,359 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:11:31,475 - app.services.reconstruction - INFO - Model generation completed for 3d91c3bb-3726-4771-9e69-8eb16f1ccec3, saved to storage/models/3d91c3bb-3726-4771-9e69-8eb16f1ccec3.glb
-2025-08-22 22:11:31,476 - app.api.websocket - INFO - Sent model_ready notification for 3d91c3bb-3726-4771-9e69-8eb16f1ccec3
-INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:11:33,686 - app.services.reconstruction - INFO - Starting generation task for model 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b with 9 images
-2025-08-22 22:11:33,686 - app.services.reconstruction - INFO - Processing 9 images
-2025-08-22 22:11:34,031 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:11:34,032 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:11:34,050 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:11:34,186 - app.services.reconstruction - INFO - Model generation completed for 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b, saved to storage/models/1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b.glb
-2025-08-22 22:11:34,187 - app.api.websocket - INFO - Sent model_ready notification for 1d9087a7-2028-47dd-8ecd-0e8bb26a5a8b
-INFO:     127.0.0.1:51794 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:11:34,819 - app.services.reconstruction - INFO - Starting generation task for model 9f33f331-a431-4232-85bc-990adf6a21ed with 9 images
-2025-08-22 22:11:34,819 - app.services.reconstruction - INFO - Processing 9 images
-2025-08-22 22:11:35,185 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:11:35,186 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:11:35,204 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:11:35,345 - app.services.reconstruction - INFO - Model generation completed for 9f33f331-a431-4232-85bc-990adf6a21ed, saved to storage/models/9f33f331-a431-4232-85bc-990adf6a21ed.glb
-2025-08-22 22:11:35,346 - app.api.websocket - INFO - Sent model_ready notification for 9f33f331-a431-4232-85bc-990adf6a21ed
-INFO:     ('127.0.0.1', 50506) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     ('127.0.0.1', 50520) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client disconnected: Ju2c4NJ_kGToxWYKAAAF
-Client connected: HzVWYZxgkIBgTnQhAAAI
-Client connected: 1PZq3yY6lVRn_YodAAAJ
-INFO:     127.0.0.1:53654 - "OPTIONS /api/generate HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53654 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:14:11,857 - app.services.reconstruction - INFO - Starting generation task for model 38b0b00d-be5f-4d77-960f-8302cce7fe3f with 9 images
-2025-08-22 22:14:11,857 - app.services.reconstruction - INFO - Processing 9 images
-2025-08-22 22:14:12,265 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:14:12,268 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:14:12,287 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:14:12,423 - app.services.reconstruction - INFO - Model generation completed for 38b0b00d-be5f-4d77-960f-8302cce7fe3f, saved to storage/models/38b0b00d-be5f-4d77-960f-8302cce7fe3f.glb
-2025-08-22 22:14:12,423 - app.api.websocket - INFO - Sent model_ready notification for 38b0b00d-be5f-4d77-960f-8302cce7fe3f
-INFO:     127.0.0.1:46114 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
-2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
-2025-08-22 22:14:27,436 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
-2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
-2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:14:27,437 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:14:27,438 - multipart.multipart - DEBUG - Calling on_part_data with data[139:114688]
-2025-08-22 22:14:27,439 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
-2025-08-22 22:14:27,439 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
-2025-08-22 22:14:27,440 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:14:27,441 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:46114 - "POST /api/upload/single HTTP/1.1" 200 OK
-INFO:     127.0.0.1:46124 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 200 OK
-INFO:     127.0.0.1:46114 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:14:29,512 - app.services.reconstruction - INFO - Starting generation task for model 86726af7-a694-4d1c-bca5-20898eb1462b with 10 images
-2025-08-22 22:14:29,512 - app.services.reconstruction - INFO - Processing 10 images
-2025-08-22 22:14:29,915 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:14:29,916 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:14:29,936 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:14:30,067 - app.services.reconstruction - INFO - Model generation completed for 86726af7-a694-4d1c-bca5-20898eb1462b, saved to storage/models/86726af7-a694-4d1c-bca5-20898eb1462b.glb
-2025-08-22 22:14:30,068 - app.api.websocket - INFO - Sent model_ready notification for 86726af7-a694-4d1c-bca5-20898eb1462b
-INFO:     127.0.0.1:58238 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:14:42,490 - app.services.reconstruction - INFO - Starting generation task for model ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde with 10 images
-2025-08-22 22:14:42,490 - app.services.reconstruction - INFO - Processing 10 images
-2025-08-22 22:14:42,906 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:14:42,907 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:14:42,929 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:14:43,065 - app.services.reconstruction - INFO - Model generation completed for ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde, saved to storage/models/ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde.glb
-2025-08-22 22:14:43,067 - app.api.websocket - INFO - Sent model_ready notification for ff7f4aa8-0dea-4efc-bd8e-0f346f9fedde
-INFO:     127.0.0.1:46662 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:46674 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 52366) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 52368) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client disconnected: HzVWYZxgkIBgTnQhAAAI
-Client disconnected: 1PZq3yY6lVRn_YodAAAJ
-Client connected: g6p87iYFby20bv2XAAAM
-Client connected: p0Ot5_t2mUQtj3L_AAAN
-INFO:     127.0.0.1:52372 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:52372 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 33196) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 33206) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 55310) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 55318) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 42614) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 42626) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client disconnected: g6p87iYFby20bv2XAAAM
-Client disconnected: p0Ot5_t2mUQtj3L_AAAN
-Client connected: axKveDx8fZj7w5tWAAAQ
-Client connected: rZHWrr3Hy9A2nQudAAAR
-Client disconnected: axKveDx8fZj7w5tWAAAQ
-Client disconnected: rZHWrr3Hy9A2nQudAAAR
-Client connected: 3ofU5byGWHiuzuDxAAAU
-Client connected: usmnEc6zflKFhtTwAAAV
-Client disconnected: 3ofU5byGWHiuzuDxAAAU
-Client disconnected: usmnEc6zflKFhtTwAAAV
-INFO:     127.0.0.1:42640 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-INFO:     connection closed
-INFO:     connection closed
-Client connected: UEOGBgb4sDVAMD6fAAAY
-Client connected: AN84EfTxHrAM41PkAAAZ
-Client disconnected: UEOGBgb4sDVAMD6fAAAY
-Client disconnected: AN84EfTxHrAM41PkAAAZ
-INFO:     127.0.0.1:48206 - "HEAD /api/model/38b0b00d-be5f-4d77-960f-8302cce7fe3f/download HTTP/1.1" 405 Method Not Allowed
-INFO:     127.0.0.1:57338 - "GET /api/model/38b0b00d-be5f-4d77-960f-8302cce7fe3f/download HTTP/1.1" 200 OK
-INFO:     ('127.0.0.1', 45138) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 45150) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: EM1fCr_Ns8Of4cYiAAAc
-Client connected: 9mYtB_DqFP8eH4rKAAAd
-INFO:     127.0.0.1:45152 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:45168 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 33712) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 33716) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-Client disconnected: EM1fCr_Ns8Of4cYiAAAc
-Client disconnected: 9mYtB_DqFP8eH4rKAAAd
-Client connected: WOWjob3AFe1H0s3JAAAg
-Client connected: M1U1JBufnPIs8q1yAAAh
-Client disconnected: WOWjob3AFe1H0s3JAAAg
-Client disconnected: M1U1JBufnPIs8q1yAAAh
-INFO:     127.0.0.1:48190 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48190 - "GET /favicon.ico HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
-    await app(scope, receive, sender)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 765, in app
-    await self.default(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 651, in not_found
-    raise HTTPException(status_code=404)
-starlette.exceptions.HTTPException: 404: Not Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 401, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__
-    await self.other_asgi_app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
-    raise exc
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
-    await self.app(scope, receive, _send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
-    await self.app(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 76, in wrapped_app
-    await response(scope, receive, sender)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'dict' object is not callable
-INFO:     ('127.0.0.1', 58446) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 58450) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     127.0.0.1:48202 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-Client connected: fPCylQQFrfNeUixgAAAk
-Client connected: K_3fBSGeODfTv0NvAAAl
-INFO:     127.0.0.1:56734 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:21:03,761 - app.services.reconstruction - INFO - Starting generation task for model 540c15e8-89ea-4971-b4b8-fe3d46b79e45 with 10 images
-2025-08-22 22:21:03,761 - app.services.reconstruction - INFO - Processing 10 images
-2025-08-22 22:21:04,191 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:21:04,192 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:21:04,210 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:21:04,327 - app.services.reconstruction - INFO - Model generation completed for 540c15e8-89ea-4971-b4b8-fe3d46b79e45, saved to storage/models/540c15e8-89ea-4971-b4b8-fe3d46b79e45.glb
-2025-08-22 22:21:04,327 - app.api.websocket - INFO - Sent model_ready notification for 540c15e8-89ea-4971-b4b8-fe3d46b79e45
-INFO:     127.0.0.1:56734 - "GET /api/api/model/540c15e8-89ea-4971-b4b8-fe3d46b79e45/download HTTP/1.1" 500 Internal Server Error
+Client connected: MdUK8rm7iHZJrTFBAAAC
+Client connected: 7Zi4jeugMjAhg_5CAAAD
+INFO:     127.0.0.1:51964 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_b86548d1-92ac-45b6-98bd-2ad98f262751.jpg HTTP/1.1" 304 Not Modified
+2025-08-22 22:50:01,765 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:01,766 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:50:01,767 - multipart.multipart - DEBUG - Calling on_part_data with data[139:55053]
+2025-08-22 22:50:01,767 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:50:01,768 - multipart.multipart - DEBUG - Calling on_part_data with data[55054:60272]
+2025-08-22 22:50:01,768 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:50:01,768 - multipart.multipart - DEBUG - Calling on_part_data with data[60273:120158]
+2025-08-22 22:50:01,769 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:50:01,769 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:50:01,769 - multipart.multipart - DEBUG - Calling on_header_field with data[120202:120221]
+2025-08-22 22:50:01,769 - multipart.multipart - DEBUG - Calling on_header_value with data[120223:120251]
+2025-08-22 22:50:01,769 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:01,770 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:50:01,770 - multipart.multipart - DEBUG - Calling on_part_data with data[120255:120282]
+2025-08-22 22:50:01,770 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:50:01,771 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:51980 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51984 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_3e255d6d-623d-48fc-998f-bcef835eeb84.jpg HTTP/1.1" 200 OK
+2025-08-22 22:50:05,855 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:50:05,855 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:50:05,855 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:50:05,855 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:05,855 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:50:05,856 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:50:05,856 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:05,856 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:50:05,857 - multipart.multipart - DEBUG - Calling on_part_data with data[139:51381]
+2025-08-22 22:50:05,857 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:50:05,858 - multipart.multipart - DEBUG - Calling on_part_data with data[51382:108374]
+2025-08-22 22:50:05,859 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:50:05,859 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:50:05,859 - multipart.multipart - DEBUG - Calling on_header_field with data[108418:108437]
+2025-08-22 22:50:05,859 - multipart.multipart - DEBUG - Calling on_header_value with data[108439:108467]
+2025-08-22 22:50:05,860 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:50:05,860 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:50:05,860 - multipart.multipart - DEBUG - Calling on_part_data with data[108471:108498]
+2025-08-22 22:50:05,860 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:50:05,860 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:51980 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51984 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_329ef996-890b-4f93-af69-692bacad3599.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51980 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:50:07,132 - app.services.reconstruction - INFO - Starting generation task for model 4e90e19f-1370-4bf8-a6c3-bbb475da84e0 with 19 images
+2025-08-22 22:50:07,132 - app.services.reconstruction - INFO - Processing 19 images
+2025-08-22 22:50:07,791 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:50:07,875 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:07,883 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:50:07,947 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:07,954 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:50:08,058 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:08,065 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:50:08,140 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:08,344 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:08,346 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:50:08,557 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:50:08,767 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:50:09,039 - app.services.reconstruction - INFO - Model generation completed for 4e90e19f-1370-4bf8-a6c3-bbb475da84e0, saved to storage/models/4e90e19f-1370-4bf8-a6c3-bbb475da84e0.glb
+2025-08-22 22:50:09,039 - app.api.websocket - INFO - Sent model_ready notification for 4e90e19f-1370-4bf8-a6c3-bbb475da84e0
+INFO:     127.0.0.1:51980 - "GET /api/api/model/4e90e19f-1370-4bf8-a6c3-bbb475da84e0/download HTTP/1.1" 500 Internal Server Error
 ERROR:    Exception in ASGI application
 Traceback (most recent call last):
   File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
@@ -752,174 +132,32 @@ INFO:     connection closed
 INFO:     connection closed
 INFO:     ('127.0.0.1', 53702) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-INFO:     ('127.0.0.1', 53718) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     ('127.0.0.1', 53704) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-Client disconnected: fPCylQQFrfNeUixgAAAk
-Client disconnected: K_3fBSGeODfTv0NvAAAl
-INFO:     127.0.0.1:53728 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ca2069d9-a124-4b65-b8db-6aee67e83d10.jpg HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:53734 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_6d0772b7-a47c-4b98-a59d-a9b1f7c427ea.jpg HTTP/1.1" 304 Not Modified
-WARNING:  WatchFiles detected changes in 'app/api/websocket.py'. Reloading...
-INFO:     Shutting down
-INFO:     connection closed
-INFO:     connection closed
-INFO:     Waiting for application shutdown.
-2025-08-22 22:25:25,625 - app.main - INFO - Shutting down application
-INFO:     Application shutdown complete.
-INFO:     Finished server process [455566]
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
-
-You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
-  warnings.warn(
-INFO:     Started server process [489228]
-INFO:     Waiting for application startup.
-2025-08-22 22:25:27,000 - app.main - INFO - Starting GLB Creator API v1.0.0
-2025-08-22 22:25:27,000 - app.main - INFO - Initializing services...
-2025-08-22 22:25:27,001 - app.main - INFO - Application startup complete
-INFO:     Application startup complete.
-INFO:     ('127.0.0.1', 60488) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 60504) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 60508) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 60522) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 36080) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 36094) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     ('127.0.0.1', 48598) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-INFO:     connection closed
-INFO:     connection closed
-INFO:     ('127.0.0.1', 48602) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
-INFO:     connection open
-Client connected: R9KRvTeCArd0yT1_AAAB
-Client connected: CzYhdiun1NIP-9NhAAAE
-Client connected: w5tHnBSEyCfwr4YbAAAF
-Client connected: pdIVIIfs3hHjXwhqAAAH
-Client disconnected: R9KRvTeCArd0yT1_AAAB
-Client disconnected: CzYhdiun1NIP-9NhAAAE
-Client disconnected: w5tHnBSEyCfwr4YbAAAF
-Client disconnected: pdIVIIfs3hHjXwhqAAAH
-Client connected: glXAH4v3aX3O9YkIAAAK
-Client connected: dIZIGU8XcwOo1b8oAAAL
-Client disconnected: glXAH4v3aX3O9YkIAAAK
-Client disconnected: dIZIGU8XcwOo1b8oAAAL
-Client connected: ayFuAn6p_26w7-ilAAAO
-Client connected: 1uzgLo24xk6aEpahAAAP
-INFO:     127.0.0.1:38176 - "OPTIONS /api/upload/batch HTTP/1.1" 200 OK
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_value with data[63:110]
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_field with data[112:124]
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_value with data[126:136]
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:26:55,691 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:26:55,692 - multipart.multipart - DEBUG - Calling on_part_data with data[140:35330]
-2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[35331:55000]
-2025-08-22 22:26:55,693 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,694 - multipart.multipart - DEBUG - Calling on_part_data with data[55001:108375]
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_field with data[108419:108438]
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_value with data[108440:108487]
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:26:55,695 - multipart.multipart - DEBUG - Calling on_header_field with data[108489:108501]
-2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_header_value with data[108503:108513]
-2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:26:55,696 - multipart.multipart - DEBUG - Calling on_part_data with data[108517:114686]
-2025-08-22 22:26:55,697 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,697 - multipart.multipart - DEBUG - Calling on_part_data with data[114687:114688]
-2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:48743]
-2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[48744:93018]
-2025-08-22 22:26:55,698 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[93019:109438]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_data with data[109439:113848]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_field with data[113892:113911]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_value with data[113913:113941]
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:26:55,699 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_part_data with data[113945:113972]
-2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:26:55,700 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:38176 - "POST /api/upload/batch HTTP/1.1" 500 Internal Server Error
-INFO:     127.0.0.1:54606 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
-2025-08-22 22:27:52,998 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:27:52,999 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:27:52,999 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
-2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
-2025-08-22 22:27:53,000 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
-2025-08-22 22:27:53,001 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:27:53,001 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:27:53,002 - multipart.multipart - DEBUG - Calling on_part_data with data[139:45721]
-2025-08-22 22:27:53,002 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[45722:77823]
-2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:27:53,003 - multipart.multipart - DEBUG - Calling on_part_data with data[77824:114688]
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
-2025-08-22 22:27:53,004 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
-2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:27:53,005 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:54606 - "POST /api/upload/single HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54620 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_755be294-4110-42e9-92dd-587d6186b99d.jpg HTTP/1.1" 200 OK
-2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
-2025-08-22 22:28:01,746 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
-2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
-2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
-2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:28:01,747 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[139:38728]
-2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[38729:78850]
-2025-08-22 22:28:01,748 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
-2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_data with data[78851:98304]
-2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_data with data[0:10070]
-2025-08-22 22:28:01,749 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_part_begin with no data
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_field with data[10114:10133]
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_value with data[10135:10163]
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_header_end with no data
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
-2025-08-22 22:28:01,750 - multipart.multipart - DEBUG - Calling on_part_data with data[10167:10194]
-2025-08-22 22:28:01,751 - multipart.multipart - DEBUG - Calling on_part_end with no data
-2025-08-22 22:28:01,751 - multipart.multipart - DEBUG - Calling on_end with no data
-INFO:     127.0.0.1:52076 - "POST /api/upload/single HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52086 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ba1014f6-3205-4305-859c-aaeb8b822739.jpg HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52076 - "OPTIONS /api/generate HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52076 - "POST /api/generate HTTP/1.1" 200 OK
-2025-08-22 22:28:03,290 - app.services.reconstruction - INFO - Starting generation task for model ebd79590-2baf-4f16-add5-790a254b2ba0 with 12 images
-2025-08-22 22:28:03,290 - app.services.reconstruction - INFO - Processing 12 images
-2025-08-22 22:28:03,802 - trimesh - DEBUG - 1 items cleared from cache: ['face_normals']
-2025-08-22 22:28:03,803 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
-2025-08-22 22:28:03,821 - trimesh - DEBUG - Exporting 12 faces as GLB
-2025-08-22 22:28:03,937 - app.services.reconstruction - INFO - Model generation completed for ebd79590-2baf-4f16-add5-790a254b2ba0, saved to storage/models/ebd79590-2baf-4f16-add5-790a254b2ba0.glb
-2025-08-22 22:28:03,938 - app.api.websocket - INFO - Sent model_ready notification for ebd79590-2baf-4f16-add5-790a254b2ba0
-INFO:     127.0.0.1:52076 - "GET /api/api/model/ebd79590-2baf-4f16-add5-790a254b2ba0/download HTTP/1.1" 500 Internal Server Error
+Client disconnected: MdUK8rm7iHZJrTFBAAAC
+Client disconnected: 7Zi4jeugMjAhg_5CAAAD
+INFO:     127.0.0.1:53706 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_3e255d6d-623d-48fc-998f-bcef835eeb84.jpg HTTP/1.1" 304 Not Modified
+Client connected: DhMuT-LzSpUEPefpAAAG
+Client connected: YAcne3pVGkXUaz7kAAAH
+INFO:     127.0.0.1:53706 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_329ef996-890b-4f93-af69-692bacad3599.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53716 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:50:22,896 - app.services.reconstruction - INFO - Starting generation task for model aedb5472-755d-4f6a-8c7d-518f0c4d03d6 with 19 images
+2025-08-22 22:50:22,896 - app.services.reconstruction - INFO - Processing 19 images
+2025-08-22 22:50:23,543 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:50:23,604 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:23,610 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:50:23,690 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:23,700 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:50:23,840 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:23,849 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:50:23,926 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:24,163 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:50:24,165 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:50:24,396 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:50:24,608 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:50:24,859 - app.services.reconstruction - INFO - Model generation completed for aedb5472-755d-4f6a-8c7d-518f0c4d03d6, saved to storage/models/aedb5472-755d-4f6a-8c7d-518f0c4d03d6.glb
+2025-08-22 22:50:24,860 - app.api.websocket - INFO - Sent model_ready notification for aedb5472-755d-4f6a-8c7d-518f0c4d03d6
+INFO:     127.0.0.1:53716 - "GET /api/api/model/aedb5472-755d-4f6a-8c7d-518f0c4d03d6/download HTTP/1.1" 500 Internal Server Error
 ERROR:    Exception in ASGI application
 Traceback (most recent call last):
   File "/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 51, in wrapped_app
@@ -963,11 +201,536 @@ Traceback (most recent call last):
 TypeError: 'dict' object is not callable
 INFO:     connection closed
 INFO:     connection closed
-INFO:     ('127.0.0.1', 45904) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     ('127.0.0.1', 39352) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-INFO:     ('127.0.0.1', 45920) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     ('127.0.0.1', 39354) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
 INFO:     connection open
-Client disconnected: ayFuAn6p_26w7-ilAAAO
-Client disconnected: 1uzgLo24xk6aEpahAAAP
-INFO:     127.0.0.1:45930 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_755be294-4110-42e9-92dd-587d6186b99d.jpg HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:45930 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_ba1014f6-3205-4305-859c-aaeb8b822739.jpg HTTP/1.1" 304 Not Modified
+Client disconnected: DhMuT-LzSpUEPefpAAAG
+Client disconnected: YAcne3pVGkXUaz7kAAAH
+INFO:     127.0.0.1:39368 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_3e255d6d-623d-48fc-998f-bcef835eeb84.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:39380 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_329ef996-890b-4f93-af69-692bacad3599.jpg HTTP/1.1" 304 Not Modified
+Client connected: 5ZAR1lWVhRtXEVAsAAAK
+Client connected: CudORWEJKQZ6Sph6AAAL
+INFO:     127.0.0.1:59736 - "OPTIONS /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59736 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:52:11,424 - app.services.reconstruction - INFO - Starting generation task for model 87852d66-9eb7-4326-a19e-859781467a21 with 19 images
+2025-08-22 22:52:11,424 - app.services.reconstruction - INFO - Processing 19 images
+2025-08-22 22:52:12,095 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:52:12,156 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:12,163 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:52:12,257 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:12,266 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:52:12,387 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:12,395 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:52:12,461 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:12,662 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:12,664 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:52:12,876 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:52:13,076 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:52:13,328 - app.services.reconstruction - INFO - Model generation completed for 87852d66-9eb7-4326-a19e-859781467a21, saved to storage/models/87852d66-9eb7-4326-a19e-859781467a21.glb
+2025-08-22 22:52:13,329 - app.api.websocket - INFO - Sent model_ready notification for 87852d66-9eb7-4326-a19e-859781467a21
+INFO:     127.0.0.1:59736 - "GET /api/model/87852d66-9eb7-4326-a19e-859781467a21/download HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 52094) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52098) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: 5ZAR1lWVhRtXEVAsAAAK
+Client disconnected: CudORWEJKQZ6Sph6AAAL
+Client connected: EknAM-E5EBbJ44XTAAAO
+INFO:     127.0.0.1:52104 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_3e255d6d-623d-48fc-998f-bcef835eeb84.jpg HTTP/1.1" 304 Not Modified
+Client connected: 4TlxoIktP5VsRMfSAAAP
+INFO:     127.0.0.1:52106 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_329ef996-890b-4f93-af69-692bacad3599.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:48448 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
+2025-08-22 22:52:28,971 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:28,972 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:52:28,974 - multipart.multipart - DEBUG - Calling on_part_data with data[139:69827]
+2025-08-22 22:52:28,974 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:52:28,974 - multipart.multipart - DEBUG - Calling on_part_data with data[69828:70252]
+2025-08-22 22:52:28,975 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:52:28,975 - multipart.multipart - DEBUG - Calling on_part_data with data[70253:93456]
+2025-08-22 22:52:28,975 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:52:28,976 - multipart.multipart - DEBUG - Calling on_part_data with data[93457:114688]
+2025-08-22 22:52:28,976 - multipart.multipart - DEBUG - Calling on_part_data with data[0:5470]
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_header_field with data[5514:5533]
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_header_value with data[5535:5563]
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:28,977 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:52:28,978 - multipart.multipart - DEBUG - Calling on_part_data with data[5567:5594]
+2025-08-22 22:52:28,978 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:52:28,978 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:48448 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48450 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_48bc2caa-89ef-44e6-97f6-80d32a7f3506.jpg HTTP/1.1" 200 OK
+2025-08-22 22:52:33,148 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:52:33,148 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:52:33,148 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:52:33,148 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:33,149 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:52:33,149 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:52:33,149 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:33,149 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:52:33,151 - multipart.multipart - DEBUG - Calling on_part_data with data[139:102899]
+2025-08-22 22:52:33,152 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:52:33,152 - multipart.multipart - DEBUG - Calling on_part_data with data[102900:108374]
+2025-08-22 22:52:33,152 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:52:33,152 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:52:33,152 - multipart.multipart - DEBUG - Calling on_header_field with data[108418:108437]
+2025-08-22 22:52:33,153 - multipart.multipart - DEBUG - Calling on_header_value with data[108439:108467]
+2025-08-22 22:52:33,153 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:52:33,154 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:52:33,154 - multipart.multipart - DEBUG - Calling on_part_data with data[108471:108498]
+2025-08-22 22:52:33,154 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:52:33,154 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:48448 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48450 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_381a0004-9078-4a61-9e4c-93728753102d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48448 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:52:34,267 - app.services.reconstruction - INFO - Starting generation task for model 67a01e46-2a43-4f83-8937-263d25422432 with 21 images
+2025-08-22 22:52:34,267 - app.services.reconstruction - INFO - Processing 21 images
+2025-08-22 22:52:34,984 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:52:35,052 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:35,059 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:52:35,123 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:35,129 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:52:35,228 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:35,235 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:52:35,298 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:35,513 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:52:35,515 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:52:35,725 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:52:35,917 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:52:36,168 - app.services.reconstruction - INFO - Model generation completed for 67a01e46-2a43-4f83-8937-263d25422432, saved to storage/models/67a01e46-2a43-4f83-8937-263d25422432.glb
+2025-08-22 22:52:36,168 - app.api.websocket - INFO - Sent model_ready notification for 67a01e46-2a43-4f83-8937-263d25422432
+INFO:     127.0.0.1:48448 - "GET /api/model/67a01e46-2a43-4f83-8937-263d25422432/download HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:54:11,088 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [537849]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [547812]
+INFO:     Waiting for application startup.
+2025-08-22 22:54:12,443 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:54:12,443 - app.main - INFO - Initializing services...
+2025-08-22 22:54:12,444 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 51578) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51584) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51594) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51600) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 34002) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 34004) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: slN1wtCpMX4ptJFLAAAE
+Client connected: 6BbKapsQHKWmstc1AAAF
+Client connected: -qZ3Bv25TpJMCTr0AAAG
+Client connected: LIST-phfLLKMjAtaAAAH
+Client disconnected: slN1wtCpMX4ptJFLAAAE
+Client disconnected: 6BbKapsQHKWmstc1AAAF
+Client disconnected: -qZ3Bv25TpJMCTr0AAAG
+Client disconnected: LIST-phfLLKMjAtaAAAH
+Client connected: QFKQDgrZm0xPuDqvAAAK
+Client connected: gXqwBaU7QCm8Wl56AAAL
+INFO:     127.0.0.1:34018 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_381a0004-9078-4a61-9e4c-93728753102d.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:34006 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_48bc2caa-89ef-44e6-97f6-80d32a7f3506.jpg HTTP/1.1" 304 Not Modified
+WARNING:  WatchFiles detected changes in 'app/services/reconstruction.py'. Reloading...
+INFO:     Shutting down
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Waiting for application shutdown.
+2025-08-22 22:55:29,496 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [547812]
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_id" in GuidanceResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/home/negrito/src/projects/gbl-creator/backend/venv/lib/python3.12/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_count" in ProjectInfo has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [550475]
+INFO:     Waiting for application startup.
+2025-08-22 22:55:31,177 - app.main - INFO - Starting GLB Creator API v1.0.0
+2025-08-22 22:55:31,177 - app.main - INFO - Initializing services...
+2025-08-22 22:55:31,179 - app.main - INFO - Application startup complete
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 34020) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 34024) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 34028) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 34040) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: YFgnWXni6WyY9z09AAAB
+Client connected: PX-3gZ7jd8heHHDDAAAF
+Client connected: bDSMkuHa284OwaUBAAAG
+Client connected: XwswqqZFSN_DtTBYAAAH
+INFO:     127.0.0.1:34050 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:55:32,103 - app.services.reconstruction - INFO - Starting generation task for model c4c23992-9340-4de0-baf4-8ea59ab039c3 with 21 images
+2025-08-22 22:55:32,103 - app.services.reconstruction - INFO - Processing 21 images
+2025-08-22 22:55:33,319 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:55:33,421 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:55:33,434 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:55:33,581 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:55:33,596 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:55:33,775 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:55:33,784 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:55:33,878 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:55:34,137 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:55:34,141 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:55:34,406 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:55:34,674 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:55:35,004 - app.services.reconstruction - INFO - Model generation completed for c4c23992-9340-4de0-baf4-8ea59ab039c3, saved to storage/models/c4c23992-9340-4de0-baf4-8ea59ab039c3.glb
+2025-08-22 22:55:35,005 - app.api.websocket - INFO - Sent model_ready notification for c4c23992-9340-4de0-baf4-8ea59ab039c3
+INFO:     127.0.0.1:34050 - "GET /api/model/c4c23992-9340-4de0-baf4-8ea59ab039c3/download HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 41154) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 41170) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 55292) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 55306) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: PX-3gZ7jd8heHHDDAAAF
+Client disconnected: YFgnWXni6WyY9z09AAAB
+Client disconnected: bDSMkuHa284OwaUBAAAG
+Client disconnected: XwswqqZFSN_DtTBYAAAH
+INFO:     127.0.0.1:55310 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_48bc2caa-89ef-44e6-97f6-80d32a7f3506.jpg HTTP/1.1" 304 Not Modified
+Client connected: 3CWcEcT5p512mk2GAAAM
+INFO:     127.0.0.1:55322 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_381a0004-9078-4a61-9e4c-93728753102d.jpg HTTP/1.1" 304 Not Modified
+Client connected: HKjWgk1Om8zRuG6jAAAN
+INFO:     127.0.0.1:55330 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:56:19,970 - app.services.reconstruction - INFO - Starting generation task for model f97bbff8-1861-41ea-bd01-23efcf9e1cf8 with 21 images
+2025-08-22 22:56:19,970 - app.services.reconstruction - INFO - Processing 21 images
+2025-08-22 22:56:20,670 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:56:20,729 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:56:20,737 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:56:20,803 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:56:20,810 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:56:20,928 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:56:20,938 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:56:21,005 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:56:21,230 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:56:21,232 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:56:21,456 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:56:21,664 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:56:21,924 - app.services.reconstruction - INFO - Model generation completed for f97bbff8-1861-41ea-bd01-23efcf9e1cf8, saved to storage/models/f97bbff8-1861-41ea-bd01-23efcf9e1cf8.glb
+2025-08-22 22:56:21,924 - app.api.websocket - INFO - Sent model_ready notification for f97bbff8-1861-41ea-bd01-23efcf9e1cf8
+INFO:     127.0.0.1:55330 - "GET /api/model/f97bbff8-1861-41ea-bd01-23efcf9e1cf8/download HTTP/1.1" 200 OK
+2025-08-22 22:56:48,500 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:56:48,500 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:56:48,500 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:56:48,501 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:48,501 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:56:48,501 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:56:48,501 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:48,501 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:56:48,503 - multipart.multipart - DEBUG - Calling on_part_data with data[139:117740]
+2025-08-22 22:56:48,503 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 22:56:48,503 - multipart.multipart - DEBUG - Calling on_part_data with data[117741:120158]
+2025-08-22 22:56:48,504 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:56:48,504 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:56:48,504 - multipart.multipart - DEBUG - Calling on_header_field with data[120202:120221]
+2025-08-22 22:56:48,504 - multipart.multipart - DEBUG - Calling on_header_value with data[120223:120251]
+2025-08-22 22:56:48,505 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:48,505 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:56:48,505 - multipart.multipart - DEBUG - Calling on_part_data with data[120255:120282]
+2025-08-22 22:56:48,505 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:56:48,506 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:57970 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57986 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2590d51a-5186-490d-9922-0451915df406.jpg HTTP/1.1" 200 OK
+2025-08-22 22:56:52,689 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:56:52,689 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:52,690 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:56:52,692 - multipart.multipart - DEBUG - Calling on_part_data with data[139:108374]
+2025-08-22 22:56:52,693 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:56:52,693 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_header_field with data[108418:108437]
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_header_value with data[108439:108467]
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_part_data with data[108471:108498]
+2025-08-22 22:56:52,694 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 22:56:52,695 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:57970 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57986 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_046419ed-2295-4fc7-b3aa-3428b6606bf5.jpg HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 51898) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 51906) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: 3CWcEcT5p512mk2GAAAM
+Client disconnected: HKjWgk1Om8zRuG6jAAAN
+Client connected: SYpmxjIJzTSUiQcoAAAQ
+Client connected: whBIHx3BdjvfxEJOAAAR
+INFO:     127.0.0.1:51910 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 22:57:39,904 - app.services.reconstruction - INFO - Starting generation task for model 32ade084-1482-4ba4-a702-41fd41d36b15 with 23 images
+2025-08-22 22:57:39,904 - app.services.reconstruction - INFO - Processing 23 images
+2025-08-22 22:57:40,678 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 22:57:40,765 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:57:40,774 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 22:57:40,853 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:57:40,860 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 22:57:40,973 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:57:40,982 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 22:57:41,054 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:57:41,261 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 22:57:41,263 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 22:57:41,485 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 22:57:41,677 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 22:57:41,941 - app.services.reconstruction - INFO - Model generation completed for 32ade084-1482-4ba4-a702-41fd41d36b15, saved to storage/models/32ade084-1482-4ba4-a702-41fd41d36b15.glb
+2025-08-22 22:57:41,941 - app.api.websocket - INFO - Sent model_ready notification for 32ade084-1482-4ba4-a702-41fd41d36b15
+INFO:     127.0.0.1:51910 - "GET /api/model/32ade084-1482-4ba4-a702-41fd41d36b15/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41274 - "GET /api/model/32ade084-1482-4ba4-a702-41fd41d36b15/download HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 51096) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51102) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+Client disconnected: SYpmxjIJzTSUiQcoAAAQ
+Client disconnected: whBIHx3BdjvfxEJOAAAR
+Client connected: FKT_sfCRBNlfW7E9AAAU
+Client connected: zOmU_kj_E-q7q-exAAAV
+INFO:     127.0.0.1:33668 - "HEAD /api/model/32ade084-1482-4ba4-a702-41fd41d36b15/download HTTP/1.1" 405 Method Not Allowed
+INFO:     ('127.0.0.1', 38446) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 38456) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 50670) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 50674) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: FKT_sfCRBNlfW7E9AAAU
+Client disconnected: zOmU_kj_E-q7q-exAAAV
+Client connected: 0Z1jMshBQMtTZIziAAAY
+Client connected: IwZMJ0TPMsTJyWJcAAAZ
+Client disconnected: 0Z1jMshBQMtTZIziAAAY
+Client disconnected: IwZMJ0TPMsTJyWJcAAAZ
+Client connected: Z4_LX-nkq7FNITUCAAAc
+Client connected: P996bdmvrOILrWVdAAAd
+INFO:     127.0.0.1:50678 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2590d51a-5186-490d-9922-0451915df406.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50694 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_046419ed-2295-4fc7-b3aa-3428b6606bf5.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:43724 - "OPTIONS /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43724 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 23:04:26,465 - app.services.reconstruction - INFO - Starting generation task for model d62e6f66-fa42-4d3b-aaa3-0726de9ab1ad with 23 images
+2025-08-22 23:04:26,465 - app.services.reconstruction - INFO - Processing 23 images
+2025-08-22 23:04:27,219 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 23:04:27,292 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:04:27,300 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 23:04:27,369 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:04:27,375 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 23:04:27,483 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:04:27,490 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 23:04:27,555 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:04:27,756 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:04:27,757 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 23:04:27,985 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 23:04:28,193 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 23:04:28,443 - app.services.reconstruction - INFO - Model generation completed for d62e6f66-fa42-4d3b-aaa3-0726de9ab1ad, saved to storage/models/d62e6f66-fa42-4d3b-aaa3-0726de9ab1ad.glb
+2025-08-22 23:04:28,444 - app.api.websocket - INFO - Sent model_ready notification for d62e6f66-fa42-4d3b-aaa3-0726de9ab1ad
+INFO:     127.0.0.1:43724 - "GET /api/model/d62e6f66-fa42-4d3b-aaa3-0726de9ab1ad/download HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 38366) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 38380) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: Z4_LX-nkq7FNITUCAAAc
+Client disconnected: P996bdmvrOILrWVdAAAd
+Client connected: nLkEjoGbFdFGLARjAAAg
+Client connected: NnQ8fTlOzyZv20ZhAAAh
+INFO:     127.0.0.1:38396 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_046419ed-2295-4fc7-b3aa-3428b6606bf5.jpg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:38394 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2590d51a-5186-490d-9922-0451915df406.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 52060) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52064) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: nLkEjoGbFdFGLARjAAAg
+Client disconnected: NnQ8fTlOzyZv20ZhAAAh
+Client connected: IKAId2eTayZeUVumAAAk
+Client connected: _MDS-ahpYIAHPfDcAAAl
+INFO:     127.0.0.1:37544 - "OPTIONS /api/upload/single HTTP/1.1" 200 OK
+2025-08-22 23:06:47,648 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 23:06:47,648 - multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-08-22 23:06:47,648 - multipart.multipart - DEBUG - Calling on_header_value with data[63:109]
+2025-08-22 23:06:47,648 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 23:06:47,648 - multipart.multipart - DEBUG - Calling on_header_field with data[111:123]
+2025-08-22 23:06:47,649 - multipart.multipart - DEBUG - Calling on_header_value with data[125:135]
+2025-08-22 23:06:47,649 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 23:06:47,649 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 23:06:47,649 - multipart.multipart - DEBUG - Calling on_part_data with data[139:22051]
+2025-08-22 23:06:47,650 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 23:06:47,651 - multipart.multipart - DEBUG - Calling on_part_data with data[22052:54999]
+2025-08-22 23:06:47,651 - multipart.multipart - DEBUG - Calling on_part_data with data[0:1]
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_part_data with data[55000:108374]
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_header_field with data[108418:108437]
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_header_value with data[108439:108467]
+2025-08-22 23:06:47,652 - multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-08-22 23:06:47,653 - multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-08-22 23:06:47,653 - multipart.multipart - DEBUG - Calling on_part_data with data[108471:108498]
+2025-08-22 23:06:47,653 - multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-08-22 23:06:47,653 - multipart.multipart - DEBUG - Calling on_end with no data
+INFO:     127.0.0.1:37544 - "POST /api/upload/single HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37550 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54902 - "POST /api/generate HTTP/1.1" 200 OK
+2025-08-22 23:06:58,218 - app.services.reconstruction - INFO - Starting generation task for model 86c989ba-e5fb-49bd-8c58-575ce364d2e3 with 24 images
+2025-08-22 23:06:58,218 - app.services.reconstruction - INFO - Processing 24 images
+2025-08-22 23:06:59,046 - app.services.reconstruction - INFO - Processing view 1/4
+2025-08-22 23:06:59,114 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:06:59,121 - app.services.reconstruction - INFO - Processing view 2/4
+2025-08-22 23:06:59,221 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:06:59,230 - app.services.reconstruction - INFO - Processing view 3/4
+2025-08-22 23:06:59,340 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:06:59,348 - app.services.reconstruction - INFO - Processing view 4/4
+2025-08-22 23:06:59,417 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:06:59,630 - trimesh - DEBUG - 10 items cleared from cache: ['edges_face', 'edges', 'edges_sorted', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'triangles', 'triangles_cross', 'mass_properties']
+2025-08-22 23:06:59,632 - app.services.reconstruction - INFO - Keeping original mesh with 26804 faces
+2025-08-22 23:06:59,865 - trimesh - DEBUG - 16 items cleared from cache: ['triangles', 'triangles_cross', 'area_faces', 'edges_face', 'edges', 'edges_sparse', 'vertices_component_label', 'body_count', 'edges_sorted', 'is_winding_consistent', 'is_watertight', 'edges_unique_idx', 'edges_unique_inverse', 'edges_unique', 'vertex_neighbors', 'mass_properties']
+2025-08-22 23:07:00,065 - trimesh - DEBUG - Exporting 26804 faces as GLB
+2025-08-22 23:07:00,319 - app.services.reconstruction - INFO - Model generation completed for 86c989ba-e5fb-49bd-8c58-575ce364d2e3, saved to storage/models/86c989ba-e5fb-49bd-8c58-575ce364d2e3.glb
+2025-08-22 23:07:00,319 - app.api.websocket - INFO - Sent model_ready notification for 86c989ba-e5fb-49bd-8c58-575ce364d2e3
+INFO:     127.0.0.1:54902 - "GET /api/model/86c989ba-e5fb-49bd-8c58-575ce364d2e3/download HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 59724) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 59730) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client disconnected: IKAId2eTayZeUVumAAAk
+Client disconnected: _MDS-ahpYIAHPfDcAAAl
+INFO:     127.0.0.1:59738 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 44088) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 44090) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: aIWWjUeQ_SKtf_oBAAAo
+Client connected: PU-lhu12UTzR_BeeAAAp
+Client disconnected: aIWWjUeQ_SKtf_oBAAAo
+Client disconnected: PU-lhu12UTzR_BeeAAAp
+INFO:     127.0.0.1:44102 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 57192) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57200) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: 7CoTQA1olMIebWS_AAAs
+Client connected: WG1jrspb3z-xK0TxAAAt
+Client disconnected: 7CoTQA1olMIebWS_AAAs
+Client disconnected: WG1jrspb3z-xK0TxAAAt
+INFO:     127.0.0.1:57212 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 57228) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57244) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 57252) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57262) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 45986) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 45990) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: K9MC3kVjuAf_fy9RAAAw
+Client connected: 06vIY1CkbyMrK0sEAAAx
+Client disconnected: K9MC3kVjuAf_fy9RAAAw
+Client disconnected: 06vIY1CkbyMrK0sEAAAx
+Client connected: G0PC3e6AeAIi9rLlAAA0
+Client connected: 04_UU_KEnNclMeFlAAA1
+Client disconnected: G0PC3e6AeAIi9rLlAAA0
+Client disconnected: 04_UU_KEnNclMeFlAAA1
+Client connected: qrcR8aZv8-l3OxPwAAA4
+Client connected: nqIszLoCzswNv4bFAAA5
+Client disconnected: qrcR8aZv8-l3OxPwAAA4
+Client disconnected: nqIszLoCzswNv4bFAAA5
+INFO:     127.0.0.1:46006 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 33634) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 33646) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: 5BACOC0y0agNxHdwAAA8
+Client connected: 3a1q50e0urPr-NDLAAA9
+Client disconnected: 5BACOC0y0agNxHdwAAA8
+Client disconnected: 3a1q50e0urPr-NDLAAA9
+INFO:     127.0.0.1:33654 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 49476) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 49486) - "WebSocket /socket.io/?EIO=4&transport=websocket" [accepted]
+INFO:     connection open
+Client connected: F85WJFP8-1lNsANOAABA
+Client connected: SARY7j7GkPaJ0V63AABB
+Client disconnected: F85WJFP8-1lNsANOAABA
+Client disconnected: SARY7j7GkPaJ0V63AABB
+Client connected: oIdJdwcJKt86GJNoAABE
+Client connected: j5KPhSr4sQeLt7PEAABF
+INFO:     127.0.0.1:49492 - "GET /uploads/project_1755915655494_9skfb/thumbnails/thumb_2cf637f5-4d0c-4f7a-95da-d8cb67312d17.jpg HTTP/1.1" 304 Not Modified
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2025-08-22 23:12:27,088 - app.main - INFO - Shutting down application
+INFO:     Application shutdown complete.
+INFO:     Finished server process [550475]
+INFO:     Stopping reloader process [537845]
